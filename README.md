@@ -20,6 +20,13 @@ These are two interfaces to one deterministic model. Both start with the same fi
 | National view | [12 slides](national/HOUSING_POLICY_LAB_SLIDES.pdf) | [13 pages](national/MODEL_AND_ASSUMPTIONS.pdf) | [4 pages](national/POLICY_SCENARIO_COMPARISON.pdf) |
 | With state detail | [13 slides](state/HOUSING_POLICY_LAB_SLIDES.pdf) | [14 pages](state/MODEL_AND_ASSUMPTIONS.pdf) | [4 pages](state/POLICY_SCENARIO_COMPARISON.pdf) |
 
+### Recorded demonstrations
+
+* **National view** · [Download the MP4](national/DEMO.mp4?raw=true) (3:03) · [Caption transcript](national/TRANSCRIPT.md)
+* **With state detail** · [Download the MP4](state/DEMO.mp4?raw=true) (3:09) · [Caption transcript](state/TRANSCRIPT.md)
+
+Each recording shows the working calculator offline, with visible actions and text captions. There is no audio track.
+
 ## Try this in a minute
 
 1. Start in Minnesota. Holding 2025's 20,947 units per year flat gives **104,735** over five years. The package adds about **8,700** under the displayed assumptions.
