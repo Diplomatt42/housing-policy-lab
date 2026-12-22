@@ -13,6 +13,13 @@ Download the repository with **Code → Download ZIP**, extract it and open eith
 
 These are two interfaces to one deterministic model. Both start with the same five reforms turned on and a separate no-reform baseline. No installation, server, API key, account or network connection is needed to use them. A widescreen desktop gives the clearest comparison.
 
+## Review materials
+
+| View | Slide deck | Model and assumptions | Policy comparison |
+|---|---|---|---|
+| National view | [12 slides](national/HOUSING_POLICY_LAB_SLIDES.pdf) | [13 pages](national/MODEL_AND_ASSUMPTIONS.pdf) | [4 pages](national/POLICY_SCENARIO_COMPARISON.pdf) |
+| With state detail | [13 slides](state/HOUSING_POLICY_LAB_SLIDES.pdf) | [14 pages](state/MODEL_AND_ASSUMPTIONS.pdf) | [4 pages](state/POLICY_SCENARIO_COMPARISON.pdf) |
+
 ## Try this in a minute
 
 1. Start in Minnesota. Holding 2025's 20,947 units per year flat gives **104,735** over five years. The package adds about **8,700** under the displayed assumptions.
