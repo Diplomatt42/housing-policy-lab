@@ -2866,7 +2866,7 @@ return {mountNationalView};
 const m19 = (() => {
 const {runScenario, traceScenario, stateDefaults, PARAMETERS, DEFAULTS, MODEL_VERSION} = m6;
 const {observationLimits} = m10;
-// Legislator Detailed State View (Fork B). Display only: every estimate comes from Model 1.3.0.
+// Detailed state view. Display only: every estimate comes from Model 1.3.0.
 // Uses the import and export forms the offline bundler accepts (named imports, plain functions).
 
 
@@ -4159,7 +4159,7 @@ const store=createAppStore();
 const nationalRoot=document.getElementById('national-view-root');
 const stateRoot=document.getElementById('state-view-root');
 
-// The same National View as Fork A. It also owns the shared drawers.
+// The national view owns the shared drawers.
 const national=mountNationalView(nationalRoot,{store});
 const detail=mountStateView(stateRoot,{store,tooltips,createTour,onBackToNational:()=>store.setView('national')});
 

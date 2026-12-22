@@ -4,12 +4,12 @@
 
 ## Open the tool
 
-Download the repository with **Code → Download ZIP**, extract it and open either file in a current desktop browser. Alternatively, use the download button on either linked HTML file. The saved file works on its own, offline. GitHub's code preview displays the source.
+Start with **[Housing Policy Lab with state detail](state/index.html)** to compare states and test local data. Download the repository with **Code → Download ZIP**, extract it and open either file in a current desktop browser. Alternatively, use the download button on either linked HTML file. The saved file works on its own, offline. GitHub's code preview displays the source.
 
 | View | Start here | What you can do |
 |---|---|---|
 | National view | [national/index.html](national/index.html) | Compare the whole map, five switches, standalone results, costs, uncertainty and all 26 settings. |
-| National view with state detail | [state/index.html](state/index.html) | Start on the same map. Choose **Detailed state view** to inspect annual arithmetic, test local evidence and print a legislative brief. |
+| National view with state detail | [state/index.html](state/index.html) | Start on the same map. Choose **Open detailed state view** to inspect annual arithmetic, test local evidence and print a legislative brief. |
 
 These are two interfaces to one deterministic model. Both start with the same five reforms turned on and a separate no-reform baseline. No installation, server, API key, account or network connection is needed to use them. A widescreen desktop gives the clearest comparison.
 
@@ -44,7 +44,7 @@ Install Node.js 24 or later. From the repository root run the following command.
 node verify.mjs
 ```
 
-This runs 35 analytical tests, independently checks 51 jurisdictions and 37 columns against [the result ledger](audit/JURISDICTIONS_51.csv), then rebuilds both pages in memory and verifies their release hashes. To regenerate files deliberately, run `node dinner-ui/build.mjs` and `node dinner-ui/build.mjs --fork-b`. The second command builds the version with state detail.
+This runs 35 analytical tests, independently checks 51 jurisdictions and 37 columns against [the result ledger](audit/JURISDICTIONS_51.csv), then rebuilds both pages in memory and verifies their release hashes. To regenerate files deliberately, run `node dinner-ui/build.mjs` and `node dinner-ui/build.mjs --state-detail`. The second command builds the version with state detail.
 
 Python 3.10+ and its standard library are enough to test and rebuild the federal data. The first command works offline. The second downloads the source files and records a receipt. The last command includes all source-dependent tests.
 

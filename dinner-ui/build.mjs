@@ -40,8 +40,8 @@ async function pack(file) {
 }
 
 const options=process.argv.slice(2);
-if(options.some(o=>!['--fork-b','--check'].includes(o))) throw Error('Usage: node dinner-ui/build.mjs [--fork-b] [--check]');
-const fork = options.includes('--fork-b')?'b':'a';
+if(options.some(o=>!['--state-detail','--fork-b','--check'].includes(o))) throw Error('Usage: node dinner-ui/build.mjs [--state-detail] [--check]');
+const fork = options.includes('--state-detail') || options.includes('--fork-b')?'b':'a';
 const source = name=>resolve(root,'dinner-ui/src',name);
 const assets = name=>resolve(root,'maps/assets',name);
 await pack(source('entry-'+fork+'.mjs'));

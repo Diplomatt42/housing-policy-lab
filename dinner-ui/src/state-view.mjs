@@ -1,4 +1,4 @@
-// Legislator Detailed State View (Fork B). Display only: every estimate comes from Model 1.3.0.
+// Detailed state view. Display only: every estimate comes from Model 1.3.0.
 // Uses the import and export forms the offline bundler accepts (named imports, plain functions).
 import {runScenario, traceScenario, stateDefaults, PARAMETERS, DEFAULTS, MODEL_VERSION} from '../../model/engine.mjs';
 import {observationLimits} from './state.mjs';

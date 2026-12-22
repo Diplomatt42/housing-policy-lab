@@ -15,7 +15,7 @@ for (const args of [
   if (run.error) throw run.error;
   assert.equal(run.status,0,args.join(' '));
 }
-for (const [dir,digest] of [['national','bcb0ea5c1fc99f3ec10d12e74055c66242c6617a148b67f3d8d2bb56eac2c49e'],['state','8e155745c08b293a267d4cce78bef9a928d9cc8aadbf50027e10bda628d43a1f']]) {
+for (const [dir,digest] of [['national','bcb0ea5c1fc99f3ec10d12e74055c66242c6617a148b67f3d8d2bb56eac2c49e'],['state','ae162d6fd6e4222b5cbfff82acbf150cc8a3cbf4525d89d6e27d9575af837bf3']]) {
   assert.equal(createHash('sha256').update(readFileSync(cwd+dir+'/index.html')).digest('hex'),digest);
 }
 console.log('Verified both standalone pages against the release hashes.');

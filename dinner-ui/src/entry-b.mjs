@@ -8,7 +8,7 @@ const store=createAppStore();
 const nationalRoot=document.getElementById('national-view-root');
 const stateRoot=document.getElementById('state-view-root');
 
-// The same National View as Fork A. It also owns the shared drawers.
+// The national view owns the shared drawers.
 const national=mountNationalView(nationalRoot,{store});
 const detail=mountStateView(stateRoot,{store,tooltips,createTour,onBackToNational:()=>store.setView('national')});
 

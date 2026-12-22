@@ -2,7 +2,7 @@
 
 ## Authorship and AI
 
-Not In My Backlog developed Housing Policy Lab for the Housing Data and Technology Innovation Challenge. OpenAI Codex, including native subagents, assisted with engineering, extraction, scenario logic, analysis, interface design, evidence review, verification, documentation and presentation materials. Earlier prototype work and parameter reviews also involved Google Gemini and Anthropic Claude. The release preparation and checks used Codex. The team is responsible for the work. Automated review cannot establish a particular legal interpretation or a causal housing response.
+Not In My Backlog is responsible for Housing Policy Lab. The team used OpenAI Codex to generate and test model and interface code, process data, review evidence and prepare analysis, documentation and presentations. Google Gemini and Anthropic Claude assisted with early prototypes and parameter review. The calculator runs offline using published equations.
 
 No pretrained model, weights, embeddings, remote inference, access key, paid data feed, ad network or analytics service is part of the running tool. The input files, deterministic equations, display and fonts travel together in each standalone page. The state-detail interface accepts local values from the user. Use aggregate, nonconfidential values. User-provided evidence requires its own provenance check.
 
