@@ -27,13 +27,17 @@ button.primary:hover{background:#00433d}
 .national h2,.hpl-drawer h2,.hpl-tour h2{font:600 clamp(18px,1.4vw,23px)/1.2 var(--serif);letter-spacing:-.035em}
 .national p,.national small,.hpl-drawer small{color:var(--muted)}
 .national small,.market p,.market small,.policy p,.build p{font-size:12px}
-.mast>.line{padding:6px 0;border-bottom:1px solid var(--line);gap:12px}
+.mast>.line{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);padding:6px 0;border-bottom:1px solid var(--line);gap:12px}
+.mast-tools{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.mast-tools [data-reset]{flex:none}
+.mast [data-tour]{display:inline-flex;align-items:center;justify-content:center;justify-self:center;gap:8px;padding:8px 22px;background:#C54B08;border-color:#C54B08;color:white;font-size:16px;font-weight:800;line-height:1.3;border-radius:9px}
+.mast [data-tour]:hover{background:#A03D07;border-color:#A03D07}
 .mast button{font-size:13px}
 .brand{font-size:18px;letter-spacing:-.6px;font-weight:800;color:var(--teal)}
-.badge{font-weight:600;font-size:13px;margin-right:auto;padding:4px 9px;background:#e7eeeb;border-radius:6px}
-.story{gap:19px;padding:4px 0 6px}
-.story h1{font:600 clamp(27px,2.15vw,36px)/1.12 var(--serif);letter-spacing:-.045em;color:#123b39}
-.story p{font-size:clamp(14px,1.1vw,18px);color:#385456}
+.badge{font-weight:600;font-size:13px;padding:4px 9px;background:#e7eeeb;border-radius:6px}
+.story{gap:5px 19px;padding:6px 0 8px;flex-wrap:wrap}
+.story h1{font:600 clamp(25px,1.94vw,34px)/1.12 var(--serif);letter-spacing:-.04em;text-wrap:balance;color:#123b39}
+.story p{font-size:clamp(14px,1.02vw,17px);color:#385456}
 .pick{padding:5px var(--pad);background:#e5f2ed;border:1px solid #c7dfd6;border-radius:10px;margin-bottom:9px;gap:15px}
 .pick select{min-width:165px;padding:6px 10px;font-size:15px}
 .step{display:inline-grid;place-items:center;background:var(--teal);color:white;font:750 14px/1 "DM Sans",sans-serif;width:25px;height:25px;border-radius:50%;flex:none}
@@ -159,7 +163,14 @@ input[type=range]::-moz-range-thumb{background:white;border:3px solid #008478;wi
 .atlas{position:relative}
 .map-hint{display:none}
 .usmap{width:100%;height:auto;min-height:270px;max-height:402px;display:block;overflow:visible}
-@media(min-width:1440px){.usmap{min-height:340px}}
+@media(min-width:1351px){
+  .usmap{max-height:clamp(280px,calc(100vh - 603px),402px)}
+  .right,.build,.impact{min-height:clamp(712px,calc(100vh - 166px),814px)}
+  .market{margin-top:7px;padding-block:7px}
+  .map{padding-block:7px}
+  .build{gap:6px}
+  .policy{padding-block:6px}
+}
 .land,.abbr{cursor:pointer}
 .land{stroke:white;stroke-width:2}
 .land:hover,.land:focus-visible{stroke:#183b42;stroke-width:4;outline:none}
@@ -197,7 +208,8 @@ input[type=range]::-moz-range-thumb{background:white;border:3px solid #008478;wi
 .method .seg button{padding:3px 7px}
 .pace{margin:5px 0 6px;font-size:13px}
 .pace .seg{flex:1;max-width:66%}
-.pace-note{font-size:12px;line-height:1.1;color:#6b4c24}
+.pace-note{font-size:12px;line-height:1.35;color:#6b4c24;margin:0 0 6px}
+.pace-note .warning{margin-right:3px}
 .pace-note:empty{display:none}
 .cost,.timing{background:#edf5f2;padding:5px 10px;border-radius:7px}
 .cost{display:grid;grid-template-columns:1fr auto;gap:1px 12px;align-items:center}
@@ -248,7 +260,7 @@ body:has(dialog[open]){overflow:hidden}
   .checks{gap:8px}.actions button{font-size:12px}
   #highlights,.pick{gap:10px}#highlights>span:not(.user-badge){padding-left:10px}
   .pair{font-size:10px}.mapkey i{width:26px}
-  .story{gap:12px}.badge{font-size:12px}
+  .story{gap:4px 12px}.badge{font-size:12px}
   .market .method{font-size:11px}.method .seg button{padding:3px 4px}
   .annotation{font-size:12px}.national #map-footer-cta .sv-cta{font-size:12px;padding:6px}
 }
@@ -269,8 +281,8 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:1140px){
   .workspace{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}
   .right{display:grid;grid-column:1/-1;grid-template-columns:1fr 1fr;gap:10px}
-  .market{margin:0}.story,.pick,.mast>.line,#highlights{flex-wrap:wrap}.story{gap:4px 14px}
-  #highlights{min-width:45%}.badge{order:4}.brand{margin-right:auto}
+  .market{margin:0}.pick,#highlights{flex-wrap:wrap}.story{gap:4px 14px}
+  #highlights{min-width:45%}.brand{margin-right:auto}
   .pair>div{height:40px}.map-head{flex-wrap:wrap}
   .map-bottom:has(button){flex-direction:column;align-items:stretch}
   .build,.impact{min-height:745px}
@@ -282,6 +294,10 @@ body:has(dialog[open]){overflow:hidden}
   .pair>div{height:60px}
 }
 @media(max-width:850px){
+  .mast-tools{display:contents}
+  .mast [data-reset]{justify-self:end}
+  .mast .badge{grid-row:2;grid-column:1/-1;justify-self:center;text-align:center}
+  .mast [data-tour]{padding:8px 16px;font-size:15px}
   .workspace{grid-template-columns:minmax(0,1fr)}
   #highlights{flex-basis:100%}.pick select{min-width:0;flex:1}
   .actions,.timing,.checks{flex-wrap:wrap}
@@ -297,6 +313,12 @@ body:has(dialog[open]){overflow:hidden}
   .build>div:first-child p{font-size:13px}
   .cost .cost-actions button{padding:7px}
   .actions .icon,.mapkey i{display:inline-block}
+}
+@media(max-width:630px){
+  .mast>.line{grid-template-columns:minmax(0,1fr) auto}
+  .mast [data-reset]{grid-row:1;grid-column:2}
+  .mast [data-tour]{grid-row:2;grid-column:1/-1;width:min(100%,300px);padding:10px;font-size:16px}
+  .mast .badge{grid-row:3}
 }
 @media(max-width:560px){
   .atlas{display:flex;flex-direction:column}
@@ -373,6 +395,15 @@ body:has(dialog[open]){overflow:hidden}
  .hpl-tour button{padding:7px}
  .hpl-tour [data-next]{min-width:60px}
 }
+
+.hpl-welcome{position:fixed;inset:0;margin:auto;padding:clamp(22px,4vw,36px);width:min(470px,92vw);max-height:90dvh;border-radius:18px;background:white;text-align:center;box-shadow:0 18px 70px #091d2a55}
+.hpl-welcome::backdrop{background:#091d2abd}
+.hpl-welcome h2{font:600 clamp(22px,2.2vw,28px)/1.25 var(--serif);letter-spacing:-.025em;text-wrap:balance}
+.hpl-welcome div{display:flex;justify-content:center;gap:14px;margin-top:25px}
+.hpl-welcome button{min-height:44px;width:112px;font-size:17px}
+.hpl-welcome [data-yes]{background:#c54b08;border-color:#c54b08;color:white}
+.hpl-welcome [data-yes]:hover{background:#9e3900}
+@media print{.hpl-welcome{display:none!important}}
 /* Detailed State View. Every class starts with sv- so nothing here changes the National View. */
 .sv-root{
   --sv-ink:#172f37;--sv-muted:#4d6068;--sv-line:#d2dfdb;--sv-paper:#f7f6f2;--sv-tint:#e9f4ef;
@@ -426,6 +457,10 @@ body:has(dialog[open]){overflow:hidden}
 .sv-card{min-width:0;padding:17px 20px;background:#fff;border:1px solid var(--sv-line);border-radius:11px}
 .sv-card+.sv-card{margin-top:12px}
 .sv-problem{padding:11px 14px;margin-bottom:12px;border:1px solid #c0644f;border-radius:8px;background:#fdf0ec;color:#7d2412}
+.sv-start{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}
+.sv-button.sv-tour{min-height:44px;padding:9px 18px;font-size:15px;font-weight:700;background:#C54B08;border-color:#C54B08;color:#fff}
+.sv-button.sv-tour:hover{background:#A43B04;border-color:#A43B04}
+.sv-button.sv-tour:focus-visible{outline:3px solid #2569b8;outline-offset:3px}
 .sv-nav{display:flex;flex-wrap:wrap;gap:4px 6px}
 .sv-nav button{display:flex;align-items:center;gap:7px;padding:5px 10px;border:0;background:none;color:var(--sv-accent);font-size:14px}
 .sv-nav button:hover{background:var(--sv-tint);text-decoration:underline;text-underline-offset:3px}
@@ -636,6 +671,7 @@ body:has(dialog[open]){overflow:hidden}
   .sv-datasets li>p:nth-of-type(n){grid-column:1;grid-row:auto}
 }
 @media(max-width:620px){
+  .sv-button.sv-tour{width:100%}
   .sv-header-center,.sv-header-right{flex-wrap:wrap}
   .sv-header-center{flex-basis:100%}
   .sv-scope{margin-left:0}
@@ -1539,32 +1575,32 @@ const m9 = (() => {
 // Starting values only. Bounds and numerical defaults come from the frozen engine.
 // Keep these rationales in sync with the source notes in data/empirical_anchors.json.
 const tooltips = {
-  "aduEligibleShare": "We start at 60% to leave room for existing rights, but no statewide lot count establishes how many one-unit homes would newly qualify.",
-  "aduUptake": "Three permits per 1,000 newly eligible existing homes over five fully active years tests modest participation in a large pool that local counts cannot measure directly.",
-  "aduNonBpsShare": "We start at zero because the share of additions and conversions outside the survey is unknown, then show any estimate separately.",
-  "middleEligibleShare": "We use 70% as a broad test of single-family-only zoning and exclude sites that already allow duplexes from the intended pool.",
-  "middleUptake": "One rebuild per 1,000 newly eligible sites over five active years tests lower participation because redevelopment can require replacing a house.",
-  "middleUnits": "Three is a rounded example based on 225 units in 87 Minneapolis buildings with two to four units, a narrower mix than the two-to-six benchmark.",
-  "todUnitsPerStop": "We start with 100 extra legal units per reported station as an illustration because the inventory records stations without measuring new zoning rights.",
-  "todUptake": "Five percent tests five permits per 100 additional legal units over five fully active years before adjusting for local economics and delay.",
-  "todOverlapShare": "A quarter is a test of shared sites with the other two zoning reforms because we cannot match individual projects.",
-  "parkingAffectedShare": "Half is a midpoint for testing which new units face a binding parking rule when actual exposure is unknown.",
-  "requiredParking": "We use 1.5 spaces per affected home to illustrate the range of former Saint Paul rules, which varied by bedroom count.",
-  "voluntaryParking": "We use 0.6 spaces per unit from a Minneapolis rental example because builders may still provide parking when rules end.",
-  "parkingCost": "A 2024 Minneapolis study used $32,000 per stall, but a project may save less if its garage still has to be built.",
-  "baselineFee": "The challenge sets $50,000 per unit across major development fees so teams can compare the same starting case.",
-  "feeReductionShare": "The challenge halves the starting fee to test the same policy across teams, saving $25,000 per unit at the original fee.",
-  "costElasticity": "A response of 0.5 tests half the percentage savings as extra affected units before other adjustments because the permit response is uncertain.",
-  "constructionCost": "We borrow a Minneapolis apartment budget and adjust only 30% for state wages to keep the unmeasured part of the cost transparent.",
-  "capacityCap": "A quarter of baseline units per year tests a shared limit on crews, financing and infrastructure when spare capacity is unknown.",
-  "lagYears": "One year allows time for rules and project plans to change, leaving four active years for additional permits.",
-  "displacement": "We test one displaced project unit per five induced units because crews and financing can shift between projects.",
-  "responseScale": "The 1× starting point leaves uptake and cost responses unchanged so you can compare them with a half or one-and-a-half response.",
-  "annualGrowth": "Zero holds the chosen permit pace flat because we have no basis here for choosing a future growth rate.",
-  "marketFactor": "A value of 1× keeps the original market level on both paths so a boom or slowdown is a deliberate test.",
-  "rentHurdle": "Six percent is an illustrative annual gross rent target after vacancy for comparing rental revenue with cost, before expenses and debt.",
-  "valueWeight": "A 50% weight gives owner values and rental yields equal influence because the eventual mix of new projects is unknown.",
-  "trendWeight": "We start at zero so past home price growth does not automatically carry into the feasibility of new housing."
+  "aduEligibleShare": "The model assumes 60% of one-unit homes would newly qualify, leaving room for existing rights. We lack a statewide lot count to verify that share.",
+  "aduUptake": "Assume three permits per 1,000 newly eligible homes over five fully active years. Local counts alone can’t tell us how many owners would participate.",
+  "aduNonBpsShare": "The survey misses some additions and conversions. Their share is unknown, so the default is zero. Any estimate appears separately.",
+  "middleEligibleShare": "The 70% assumption covers lots where zoning allows only one home. Leave out lots that already allow duplexes.",
+  "middleUptake": "Replacing an existing home can deter owners. The example assumes one rebuild per 1,000 newly eligible sites over five active years.",
+  "middleUnits": "In Minneapolis, 87 buildings contained 225 units, or about three each. Those buildings had two to four units. The benchmark allows two to six.",
+  "todUnitsPerStop": "The inventory counts stations. Local zoning determines how many more homes each area could allow. The example adds 100 per reported site.",
+  "todUptake": "At 5%, builders get permits for five of every 100 newly allowed units over five fully active years, before adjustments for local markets and delays.",
+  "todOverlapShare": "A quarter of transit requests may overlap with the other two zoning reforms. That’s an assumption because we can’t match individual projects.",
+  "parkingAffectedShare": "A minimum matters only when it requires more spaces than builders would provide. Half is a midpoint to try until local records show how often that happens.",
+  "requiredParking": "Saint Paul’s former rules varied by bedroom count. The example of 1.5 spaces per affected home falls within that range.",
+  "voluntaryParking": "Builders may still provide parking after minimums end. A Minneapolis rental example includes 0.6 spaces per unit.",
+  "parkingCost": "A 2024 Minneapolis study used $32,000 per space. Builders may save less if they still need a garage.",
+  "baselineFee": "The challenge sets major development fees at $50,000 per unit so teams can compare results from the same starting point.",
+  "feeReductionShare": "The challenge benchmark cuts fees in half. At the original fee, that saves $25,000 per unit.",
+  "costElasticity": "At 0.5, a 1% cost saving translates to 0.5% more units among affected projects before other adjustments. The actual response is uncertain.",
+  "constructionCost": "Only 30% of a Minneapolis apartment budget varies with state wages in this example. The rest stays fixed even where land and financing costs differ.",
+  "capacityCap": "All five reforms compete for crews, financing and infrastructure. With spare capacity unknown, the model limits extra units to a quarter of each year’s baseline.",
+  "lagYears": "A year for rule changes and project planning leaves four active years for additional permits.",
+  "displacement": "Crews and financing can shift between projects. For every five extra units, assume one fewer unit gets a permit elsewhere.",
+  "responseScale": "At 1×, builders use new zoning rights and respond to savings at the assumed rates. Try 0.5× or 1.5× for a weaker or stronger response.",
+  "annualGrowth": "Zero keeps the permit pace flat. The available data give little guidance on future growth.",
+  "marketFactor": "At 1×, market conditions stay unchanged in both scenarios. Raise it to test a boom or lower it to test a slowdown.",
+  "rentHurdle": "The example targets annual rent equal to 6% of development cost after allowing for vacancies, before expenses and debt payments.",
+  "valueWeight": "The mix of future projects is uncertain. A 50% weight gives home values and rental yields equal influence.",
+  "trendWeight": "At zero, past home price growth has no direct effect on whether new projects look financially feasible."
 };
 
 const POLICY_META = {
@@ -1596,9 +1632,9 @@ const lawNotes = {
 };
 
 function packageExplanation(name,active) {
-  return `<p>The model sets aside shared lots for 2–6 homes first. It then removes transit requests that may repeat either housing reform. Combined fee and parking savings cannot exceed the starting budget.</p>
-    <p>The annual limit is <b>${active?'binding':'not binding'} in ${name}</b> for this package. Excess requests drop out. Each run also subtracts units shifted from other projects, up to that year’s baseline.</p>
-    <p>Lower fees or fewer required spaces might help a new transit or small apartment project get financed. The model adds no bonus for this possibility because its size is unknown.</p>`;
+  return `<p>On shared lots, the model counts projects with 2–6 homes before backyard homes. It removes likely duplicates near transit and caps combined fee and parking savings at the starting budget.</p>
+    <p>Requests for this package <b>${active?'exceed':'fit within'} the annual limit in ${name}</b>. Requests above the limit drop out. The model then subtracts units that shift from other projects, up to that year’s baseline.</p>
+    <p>In practice, cutting fees or parking minimums can also help borderline transit or missing-middle projects pencil out. The model leaves that extra synergy out rather than guessing its size.</p>`;
 }
 return {tooltips, POLICY_META, lawNotes, packageExplanation};
 })();
@@ -1881,7 +1917,48 @@ function createTour({id,steps,onComplete,onSkip}) {
   };
   return {start,open:start,skip:()=>end(),close:()=>end(),destroy(){end();dialog.remove();}};
 }
-return {createTour};
+
+const welcomed=new Set();
+function welcomeTour(view,openTour) {
+  const state=view==='state';
+  const key='housing-policy-lab:tour:'+location.pathname+':'+view;
+  if(welcomed.has(key))return;
+  try { if(sessionStorage.getItem(key))return; } catch { /* Local files can block storage. */ }
+  const trigger=document.querySelector(state?'[data-act="tour"]':'[data-tour]');
+  if(!trigger)return;
+  const prompt=document.createElement('dialog');
+  prompt.className='hpl-welcome';
+  prompt.setAttribute('aria-labelledby','welcome-question');
+  prompt.innerHTML='<h2 id="welcome-question"></h2><div><button type="button" data-yes>Yes</button><button type="button" data-no>No</button></div>';
+  prompt.querySelector('h2').textContent=state
+    ?'Here for the first time? Would you like a 5-step tour of how to use the state view?'
+    :'Here for the first time? Would you like a 4-step tour of how to use the tool?';
+  document.body.append(prompt);
+  let closing=false;
+  function answer(yes) {
+    if(closing)return;
+    closing=true;
+    function finish(){
+      prompt.close();
+      prompt.remove();
+      trigger.focus({preventScroll:true});
+      if(yes)openTour();
+    }
+    if(!yes && prompt.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const a=prompt.getBoundingClientRect(),b=trigger.getBoundingClientRect();
+      const dx=b.left+b.width/2-a.left-a.width/2,dy=b.top+b.height/2-a.top-a.height/2;
+      prompt.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translate('+dx+'px,'+dy+'px) scale(.14)'}],
+        {duration:220,easing:'ease-in',fill:'forwards'}).finished.then(finish,finish);
+    }else finish();
+  }
+  prompt.querySelector('[data-yes]').onclick=()=>answer(true);
+  prompt.querySelector('[data-no]').onclick=()=>answer(false);
+  prompt.oncancel=e=>{e.preventDefault();answer(false);};
+  prompt.showModal();
+  welcomed.add(key);
+  try {sessionStorage.setItem(key,'seen');} catch { /* The in-memory guard still applies. */ }
+}
+return {createTour, welcomeTour};
 })();
 // maps/src/catalog.mjs
 const m12 = (() => {
@@ -2107,35 +2184,35 @@ function evidence(c) {
   const unit=(value)=>value.toLocaleString('en-US',{maximumFractionDigits:2});
   const stress=runScenario(state,{...inputs,displacement:1.25});
   return `<div class="ev-head"><b>${state.name} · 2027–31</b>
-    <p>How could private housing authorizations change under these reforms? A duplex counts as two units. The scenario cannot establish completions, net stock changes, rent effects or causation.</p>
+    <p>The model counts private housing units authorized by permit. A duplex counts as two. Permit totals alone don’t tell us how many homes builders finish, how the housing stock or rents change, or what the reforms caused.</p>
     ${selected?'<p class="ev-own"><b>User-supplied for this state</b> · '+selected+'</p>':''}</div>
     <section class="ev-section"><h3>What if builders respond differently?</h3>
     <div class="ev-outcomes">${[['Slower',.5,slower],['Baseline',1,baselinePace],['Faster',1.5,faster]].map(([label,mul,test])=>
       `<div class="${inputs.responseScale===mul?'ev-active':''}"><span>${label} · ${mul}×</span><strong>${delta(test.difference)}</strong></div>`).join('')}</div>
-    <p>Only participation and the response to savings change here. These scenarios have no assigned probabilities. ${c.fasterPinnedByCap?'The annual building limit holds back both the baseline and faster responses. ':''}Your current response of ${unit(inputs.responseScale)}× gives <b>${delta(pkg.difference)} units</b> against ${fmt(pkg.baseline)} without reform.</p>
-    <details><summary>Could the gain disappear?</summary><p>With no response, the change is zero. If each 100 induced units displaced up to 125 planned units, capped at each year’s baseline, the change would be <b>${delta(stress.difference)}</b>. This stress test concerns competition for building resources, separate from resident displacement.</p></details></section>
+    <p>These sensitivity cases vary builder response only; they are scenario tests, not statistical forecasts. ${c.fasterPinnedByCap?'Both the baseline and faster responses reach the annual limit. ':''}At your setting of ${unit(inputs.responseScale)}×, the change is <b>${delta(pkg.difference)} units</b> compared with ${fmt(pkg.baseline)} without reform.</p>
+    <details><summary>Could the gain disappear?</summary><p>If builders don’t respond, the change is zero. Suppose every 100 extra units crowd out 125 planned units, up to each year’s baseline. The change would be <b>${delta(stress.difference)} units</b>. This tests competition for crews and financing. It says nothing about residents having to move.</p></details></section>
     <section class="ev-section"><h3>How well did this baseline fit earlier years?</h3>
     <p class="ev-fact"><strong>${(100*historyMiss).toFixed(1)}%</strong> average absolute miss using the ${rate}</p>
-    <p>Eight overlapping tests use original Census totals. At each cutoff we skip one year, project the next five and compare with actual authorizations. We average the size of each miss as a share of the actual total. This checks the baseline alone.</p>
+    <p>In eight overlapping tests, we used the original Census figures, skipped one year and projected the next five. We measured each miss as a percentage of actual authorizations, then averaged those percentages regardless of direction. This checks the baseline alone.</p>
     <details><summary>Compare starting levels and coverage</summary>
     <p>Before market adjustments, the latest pace gives ${fmt(latest(state)*5)} units over five years. The 2023–25 average gives ${fmt(c.threeYrBaseline)}. ${c.userSuppliedKeys.has('annualPermits')?'Both include your replacement for 2025.':''}</p>
-    <p>The Census Building Permits Survey estimates units in new private buildings. In 2025, ${fmt(b.count)} of ${fmt(latest(r))} units (${(b.share*100).toFixed(1)}%) were above the reported subtotal, which includes supplemental records. This gap does not measure error.</p></details></section>
+    <p>The Census Building Permits Survey estimates units in new private buildings. Its 2025 estimate of ${fmt(latest(r))} units includes ${fmt(b.count)} beyond the reported count (${(b.share*100).toFixed(1)}% of the total). The reported count includes supplemental records. The gap does not measure error.</p></details></section>
     <section class="ev-section"><h3>Which inputs deserve a local check?</h3>
     <dl class="ev-records">
-      <div><dt>Existing rights</dt><dd>${lawText(c)} The selected November 2026 reference is incomplete. The American Community Survey counts one-unit homes. We use ${fmt(stock.value)} as a starting proxy for sites, before applying unmeasured legal shares.</dd></div>
-      <div><dt>All-in budget</dt><dd>${inputs.costPinned?'Your budget':'Borrowed example'} · <b>$${fmt(inputs.constructionCost)} per unit</b>. Only 30% of the Minneapolis reference changes with construction and extraction wages. The rest stays fixed, so local differences in land and financing can be missed.</dd></div>
-      <div><dt>Transit coverage</dt><dd>The 2025 National Transit Database yields <b>${fmt(ntd)} reported rail and bus rapid transit sites</b>. ${c.userSuppliedKeys.has('majorTransitStops')?'You are testing '+fmt(state.transit.majorTransitStops)+' sites. ':''}Ordinary bus stops and unreported stations are excluded. ${state.id==='MN'?'Recheck commuter rail service before using this historical list.':''}</dd></div>
+      <div><dt>Existing rights</dt><dd>${lawText(c)} The November 2026 review covers only selected laws. ${c.userSuppliedKeys.has('singleFamilyStock')?'Your count of':'The American Community Survey estimate of'} ${fmt(stock.value)} one-unit homes stands in for lots. Check local zoning to see which lots would actually gain new rights.</dd></div>
+      <div><dt>All-in budget</dt><dd>${inputs.costPinned?'Your budget':'Borrowed example'} · <b>$${fmt(inputs.constructionCost)} per unit</b>. In the Minneapolis example, only 30% of the budget varies with state construction and extraction wages. The rest stays fixed, so it can miss local differences in land and financing costs.</dd></div>
+      <div><dt>Transit coverage</dt><dd>We count <b>${fmt(ntd)} reported rail and bus rapid transit ${ntd===1?'site':'sites'}</b> in the 2025 National Transit Database. ${c.userSuppliedKeys.has('majorTransitStops')?'Your test uses '+fmt(state.transit.majorTransitStops)+(state.transit.majorTransitStops===1?' site. ':' sites. '):''}The federal count excludes ordinary bus stops and unreported stations. ${state.id==='MN'?'Recheck commuter rail service before using this historical list.':''}</dd></div>
     </dl></section>
     <details class="ev-info"><summary>Trace the borrowed cost and feasibility</summary>
-      <p>A six-story Minneapolis rental example costs $285,248 per unit with 0.6 spaces. Adding 0.9 spaces at $32,000 gives $314,048. The benchmark fee is assumed to be inside that amount.</p>
-      <p>Bureau of Labor Statistics 2025 median hourly pay gives $314,048 × (70% + 30% × $${wage.toFixed(2)} ÷ $34.90). The wage weight is illustrative. Changing fee or parking assumptions does not rebuild that budget.</p>
-      <p>The feasibility screen compares existing owner values ($${fmt(state.market.medianHomeValue)}) and monthly gross rent ($${fmt(state.market.medianGrossRent)}) with development cost. Rent is adjusted for all vacant homes (${(state.market.vacancyRate*100).toFixed(1)}%), including seasonal homes. The resulting multiplier is ${pkg.marketFeasibility.multiplier.toFixed(2)}×. This cannot establish project profitability.</p>
-      <p>Higher cost also makes a given fee or parking saving a smaller share of the budget. Before limits, doubling cost can quarter those responses.</p></details>
+      <p>A six-story Minneapolis rental example costs $285,248 per unit with 0.6 parking spaces. Another 0.9 spaces at $32,000 each brings the cost to $314,048. We assume that amount already includes the benchmark fee.</p>
+      <p>Using 2025 median hourly pay from the Bureau of Labor Statistics, the starting budget is $314,048 × (70% + 30% × $${wage.toFixed(2)} ÷ $34.90). The 30% wage share is an assumption. Changing parking or fee settings leaves that budget in place.</p>
+      <p>The model compares development cost with the median value of existing owner-occupied homes ($${fmt(state.market.medianHomeValue)}) and median monthly gross rent ($${fmt(state.market.medianGrossRent)}). It reduces rent by the vacancy rate (${(state.market.vacancyRate*100).toFixed(1)}%), which includes seasonal homes in the federal data. The resulting ${pkg.marketFeasibility.multiplier.toFixed(2)}× multiplier adjusts builder response. A project’s profitability still depends on its own budget and revenue.</p>
+      <p>Higher costs also shrink the share of the budget that fee or parking cuts save. Before limits apply, doubling cost can reduce those responses to a quarter of their original size.</p></details>
     <details class="ev-info"><summary>Trace transit alone and the combined package</summary>
-      <p>A half mile is a simple walking-distance assumption. Count extra units above existing rights and assign shared station areas once. At ${unit(inputs.todUptake*100)}% five-year uptake, transit by itself gives these changes.</p>
+      <p>Assume people can walk half a mile to a station. Count only the extra units zoning would allow and count overlapping station areas once. With five-year uptake at ${unit(inputs.todUptake*100)}%, transit reform alone gives these changes.</p>
       ${tests.map(([n,v])=>`<div class="line">${fmt(n)} extra legal units per site <b>${delta(v)} units</b></div>`).join('')}
       <p>In the selected package, after shared sites and timing, the annual limit removes ${unit(a.capForegone)} requested units. Of ${unit(a.grossInduced)} that remain, ${unit(a.displaced)} replace other planned units, leaving ${delta(pkg.difference)}. We count ${unit(a.demolitionProxy)} assumed teardowns separately.</p>
-      <p>Under the original settings, four active years × 25% extra annual capacity × 80% retained ÷ five flat years gives a 16% ceiling. Several relationships between individual reforms follow from shared assumptions, so the results cannot establish policy priorities.</p></details>`;
+      <p>With the original settings, the most the package can add is 16% of the five-year baseline. That’s four active years × 25% extra annual capacity × 80% retained ÷ five years at a steady pace. Shared assumptions shape how the reforms rank. Check them before choosing priorities.</p></details>`;
 }
 
 function mountDrawers(store) {
@@ -2504,15 +2581,16 @@ function card(id) {
 const segment=(key,title,choices)=>`<div class="seg" role="group" aria-label="${title}">${Object.entries(choices).map(([v,t])=>`<button data-${key}="${v}">${t}</button>`).join('')}</div>`;
 function workspace() {
   return `<header class="mast"><div class="line"><div class="brand"><svg aria-hidden="true" width="26" height="23" viewBox="0 0 40 36" fill="currentColor"><path d="M1 13 15 2l14 11v20H18V20h-6v13H1z"/><path opacity=".56" d="M20 2L23 0l16 12v21h-7V11z"/></svg> Housing Policy Lab</div>
-    <span class="badge">Private housing units authorized by building permits · <span style="white-space:nowrap">2027–31</span></span>
-    <button class="primary" data-tour>${icon('play',15)} First time here? Quick 4-step tour</button>
-    <button data-reset title="Reset shared assumptions and this state's local numbers">${icon('history',15)} Reset</button></div>
-    <div class="story"><h1>Housing supply is limited.</h1><p>See how five pro-supply reforms could change five-year building permits in every state.</p></div></header>
+    <button class="primary" data-tour>${icon('play',15)} Click here for site tour</button>
+    <div class="mast-tools">
+      <span class="badge">Private housing units authorized by building permits · <span style="white-space:nowrap">2027–31</span></span>
+    <button data-reset title="Reset shared assumptions and this state's local numbers">${icon('history',15)} Reset</button></div></div>
+    <div class="story"><h1>How much housing could zoning and cost reforms add?</h1><p>Test five state housing reforms against a 5-year baseline in all 50 states and DC.</p></div></header>
     <section class="pick" data-step="1">${step(1,'Pick a state')}<select aria-label="Pick a state" id="state">${states.map(st=>`<option value="${st.id}">${st.name}</option>`).join('')}</select>
     <div id="highlights"></div><div id="step1-extra-action"></div></section>
     <div class="national-feedback" hidden><span role="status"></span><button data-undo>Undo reset</button><button aria-label="Close message" data-close-message>×</button></div>
     <div class="workspace">
-      <section class="build" data-step="2"><div>${step(2,'Build & tune reforms')}<p>Switches apply nationwide. Cards show each reform alone.</p></div>
+      <section class="build" data-step="2"><div>${step(2,'Build & tune reforms')}<p>Toggle reforms nationwide. Each card previews its standalone impact.</p></div>
         ${POLICY_ORDER.map(card).join('')}</section>
       <section class="panel impact" data-step="3">
         <div class="impact-head">${step(3,'5-year impact vs. baseline')}
@@ -2522,7 +2600,7 @@ function workspace() {
         <div id="bars"></div>
         <section class="why-package">
           <h3>Why combined policies differ from adding them up</h3>
-          <p>The model removes possible repeats on shared lots and near transit. All reforms share one annual limit.</p>
+          <p>Because reforms overlap on the same lots and near transit, the model avoids double-counting and applies one shared annual building cap.</p>
           <details><summary>See the math <span id="gap"></span></summary><div id="explain"></div></details>
         </section>
         <p class="teardowns"></p>
@@ -2539,18 +2617,19 @@ function workspace() {
             <div class="method">Baseline pace ${segment('method','Baseline pace',{'latest-year':'2025','mean-last-three':'3-yr avg'})}</div>
           </div>
           <div class="market-controls">
-            <div class="line pace"><div><b>Builder response ${info('responseScale')}</b><div class="pace-note"></div></div>
+            <div class="line pace"><div><b>Builder response ${info('responseScale')}</b></div>
               ${segment('pace','Builder response',{slower:'Slower 0.5×',baseline:'Baseline 1×',faster:'Faster 1.5×'})}</div>
+            <div class="pace-note" role="status"></div>
             <div class="cost">
               ${slider('constructionCost')}
               <div class="cost-actions"><button data-enter aria-expanded="false">Enter exact cost</button><button data-restore>Restore</button></div>
               <form hidden><label>$ <input type="number" aria-label="Development cost in dollars" min="100000" max="1000000" step="any" required></label>
                 <button class="primary">Apply</button> <button type="button" data-cancel>Cancel</button><p role="alert"></p></form>
-              <p>Only 30% of a Minneapolis budget varies with state wages. Edit this state’s cost.</p>
+              <p>Starting costs adapt a Minneapolis benchmark (30% adjusted by state wages). Replace it with your state's actual construction cost if you have it.</p>
             </div>
             <div class="timing">${slider('capacityCap')}${slider('lagYears')}</div>
           </div>
-          <div class="checks"><div><b>Past 5-year miss</b><p id="miss"></p></div>
+          <div class="checks"><div><b>Baseline backtest error</b><p id="miss"></p></div>
             <div><b>Existing laws</b><p id="law"></p></div>
             <div><b>Local data check</b><p id="quality"></p></div></div>
           <div class="actions"><button class="primary" data-drawer="uncertainty">${icon('book',16)} Explore Uncertainty & Data Quality</button>
@@ -2558,11 +2637,15 @@ function workspace() {
         </section>
       </div>
     </div>
-    <footer>Model 1.3.0 · Counts units in new private buildings. Scenarios cannot predict completions, net stock, rents or causal effects. Shared settings apply nationwide unless replaced locally.</footer>`;
+    <footer>Model 1.3.0 · Measures permitted private housing units — not finished homes, net stock, rents, or causal proof. Shared settings apply nationwide unless overridden for a state.</footer>`;
 }
 
 const ratio=r=>r.baseline?r.difference/r.baseline:0;
-const limitBadge='<span class="warning">Annual limit reached</span>';
+function capNotice(inputs,fasterOnly) {
+  const cap=inputs.capacityCap.toLocaleString('en-US',{style:'percent',maximumFractionDigits:6});
+  const label=fasterOnly?'Annual building cap reached at faster response':'Annual building cap reached';
+  return `<span class="warning">${label}</span> Extra requests above ${cap} of the annual baseline drop out because crews, financing and infrastructure are limited.`;
+}
 const decimal=n=>n&&Math.abs(n)<.005?delta(n):n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const unitCount=n=>n>0&&n<.5?delta(n).slice(1):fmt(n);
 
@@ -2613,7 +2696,7 @@ function chart(c,s) {
 
 function cue(c) {
   const {id}=c.state;
-  if(id==='CA'||id==='NY')return c.inputs.costPinned?'Using your local cost.':'Borrowed Minneapolis cost. Try a local budget.';
+  if(id==='CA'||id==='NY')return c.inputs.costPinned?'Using your local cost.':'Borrowed Minneapolis cost.';
   if(['DC','MD','PA','HI','ME','NJ','MS'].includes(id))return quality(c,true);
   if(!c.state.transit.majorTransitStops)return 'No qualifying transit sites in this scenario.';
   if(c.tierInfo.lawNote)return 'Check existing rights before counting new ones.';
@@ -2637,13 +2720,13 @@ function accounting(c) {
   return line('Sum of enabled reforms separately',c.allFiveSum)
     +line('Combined package',c.pkg.difference)+line('Difference (sum minus package)',Math.abs(c.gapVsSum)<1e-8?0:c.gapVsSum)
     +'<p>Add these effects to the separate total to reach the package. A positive effect from displacement means fewer other units were lost.</p>'
-    +line('Effect of overlap and limits on savings',jointRequests-requests,true)
-    +line('Effect of sharing the annual limit',sum('capForegone')-a.capForegone,true)
-    +line('Effect of the change in displacement',sum('displaced')-a.displaced,true)
+    +line('Overlap &amp; combined-savings cap',jointRequests-requests,true)
+    +line('Shared annual building cap',sum('capForegone')-a.capForegone,true)
+    +line('Change in crowded-out projects',sum('displaced')-a.displaced,true)
     +`<p>In the package, ${decimal(jointRequests)} requests minus ${decimal(a.capForegone)} above the limit leave ${decimal(a.grossInduced)} gross units. Subtract ${decimal(a.displaced)} displaced units for ${decimal(c.pkg.difference)}. Figures round separately.</p>`
     +packageExplanation(c.state.name,c.capActive)
     +'<p>The response tests use 0.5× and 1.5× with the same delay and baseline. These are scenarios with no assigned probability. Custom responses can fall outside this span.</p>'
-    +(c.fasterPinnedByCap?'<p><b>Why Faster matches the baseline response.</b> Both runs reach the annual limit and show the same rounded change. The no-reform baseline is a separate comparison.</p>':'')
+    +(c.fasterPinnedByCap?'<p><b>Why Faster matches the baseline response.</b> Both runs reach the annual building cap and show the same rounded change. The no-reform baseline is a separate comparison.</p>':'')
     +'<table class="range-table"><caption>Five-year change in authorized units</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Slower</th><th scope="col">Faster</th></tr></thead><tbody>'
     +[['Package',c],...POLICY_ORDER.map(k=>[POLICY_META[k].short+' alone',c.singleRanges[k]])]
        .map(([label,test])=>`<tr><th scope="row">${label}</th><td>${escapeText(delta(test.slower.difference))}</td><td>${escapeText(delta(test.faster.difference))}</td></tr>`).join('')
@@ -2683,11 +2766,11 @@ function renderResults(q,c,s) {
     (ownStops?'0 stations entered.':'0 federally reported qualifying sites.')+' No change.';
   q('[data-restore]').hidden=!inputs.costPinned;
   q('.pace-note').innerHTML=[
-    c.capActive?limitBadge:faster.accounting.capForegone>0?'Faster reaches the limit.':'',
+    c.capActive||faster.accounting.capForegone>0?capNotice(inputs,!c.capActive):'',
     ![.5,1,1.5].includes(inputs.responseScale)?'Custom · '+inputs.responseScale+'×':'',
     inputs.displacement>1?'Displacement over 100%':''
   ].filter(Boolean).join('<br>');
-  q('.pace-note').title=c.fasterPinnedByCap?'Baseline and Faster both reach the annual limit and show the same rounded change.':'';
+  q('.pace-note').title=c.fasterPinnedByCap?'Baseline and Faster both reach the annual building cap and show the same rounded change.':'';
   q('#miss').textContent=(100*c.historyMiss).toFixed(1)+'% average error in 8 past tests.';
   q('#law').textContent=lawText(c,true);
   q('#quality').textContent=quality(c,true);
@@ -2702,10 +2785,10 @@ function mountNationalView(container,{store}) {
   const drawers=mountDrawers(store);
   bindControls(container,store,signal);
   const tour=createTour({id:'national-tour',steps:[
-    {target:q('.pick'),title:'Pick a state',body:'Choose here or on the map. The baseline extends the recent permit pace for five years. A duplex counts as two units, even on one permit.'},
-    {target:q('.policy'),title:'Build & tune reforms',body:'Switch reforms on or off and move a slider. Each card shows that reform alone. Select ⓘ to see why a value was chosen.'},
-    {target:()=>innerWidth>1150&&q('.impact').offsetHeight<innerHeight-25?q('.impact'):q('.impact-head'),title:'Compare the five-year change',body:'Read the package first. Choose Added units only for a closer comparison. Brackets show what happens if builders respond more slowly or quickly.'},
-    {target:()=>q('.market').offsetHeight<innerHeight-320?q('.market'):q('.market-controls'),title:'Test the market and evidence',body:'Try a local budget or a different delay. Cost edits stay in this state. Open the evidence and all 26 assumptions to check the result.'}
+    {target:q('.pick'),title:'Pick a state',body:'Select any state here or on the map. The baseline projects recent building-permit pace over five years (counting total units — so a duplex counts as two).'},
+    {target:q('.build'),title:'Build & tune reforms',body:'Turn reforms on or off and adjust the sliders. Each card shows that policy on its own; click ⓘ to see where each default comes from.'},
+    {target:()=>innerWidth>1150&&q('.impact').offsetHeight<innerHeight-25?q('.impact'):q('.impact-head'),title:'Compare the five-year change',body:'Start with the combined package bar, or switch to "Added units only" to compare reforms up close. The range brackets test slower (0.5×) and faster (1.5×) builder responses.'},
+    {target:()=>q('.market').offsetHeight<innerHeight-320?q('.market'):q('.market-controls'),title:'Test the market and evidence',body:"Replace the default Minneapolis-based construction cost with your state's actual cost per unit, or adjust timing and annual building limits. Cost edits stay local to this state; open the drawers below to inspect data quality and all 26 settings."}
   ]});
   function openTour(){tour.start();}
   function render() {
@@ -3117,10 +3200,13 @@ function verdict(ev,strong=s=>s) {
   if (!d) return `The selected reforms leave ${n} at ${strong(base)} ${SCOPE}, unchanged from the baseline.`;
   return `${n} could authorize ${strong((d<0?fmt(-d):signed(d))+' '+(d<0?'fewer':'more'))} private housing units by permit over five years, ${percent(Math.abs(rate(ev)))} ${d<0?'below':'above'} the ${base} baseline.`;
 }
+function capExplanation(ev) {
+  return `Extra requests above ${plain(100*ev.inputs.capacityCap,4)}% of each year’s baseline drop out to reflect limits on crews, financing and infrastructure.`;
+}
 function limitText(ev) {
   if (!capBinds(ev)) return '';
   const lost=ev.pkg.accounting.capForegone;
-  return `The ${percent(ev.inputs.capacityCap,0)} annual limit removes ${fmt(lost)} requested units before substitution.${fasterIsPinned(ev)?' Faster and Baseline response both reach the same result.':''}`;
+  return `${capExplanation(ev)} This removes ${fmt(lost,2)} units over five years before crowd-out.${fasterIsPinned(ev)?' Faster and Baseline response both reach the same result.':''}`;
 }
 
 // The allocation and the added-last test answer different questions. Derive the
@@ -3179,10 +3265,10 @@ function transitTests(ev) {
 function exampleRows(raw,minnesota) {
   const cost=stateDefaults(raw).constructionCost, id=raw.id;
   const priceRatio=raw.market.medianHomeValue/minnesota.market.medianHomeValue;
-  if (id==='MN') return [['majorTransitStops',48,'Test excluding seven commuter rail records and rematching sites'],['baselineFee',30000,'Illustrative fee']];
-  const rows=[['constructionCost',id==='CA' ? 600000 : Math.round(cost*Math.min(1.9,Math.max(1.05,priceRatio))/10000)*10000,'Made-up cost, higher where homes sell for more']];
+  if (id==='MN') return [['majorTransitStops',48,'Test excluding seven commuter rail records and rematching sites'],['baselineFee',30000,'Sample test fee (not agency data)']];
+  const rows=[['constructionCost',id==='CA' ? 600000 : Math.round(cost*Math.min(1.9,Math.max(1.05,priceRatio))/10000)*10000,'Sample test cost (not agency data)']];
   if (id==='NE') rows.push(['majorTransitStops',27,'Omaha platforms reported as ordinary bus']);
-  else rows.push(['baselineFee',priceRatio>1.2?40000:20000,'Made-up local fee']);
+  else rows.push(['baselineFee',priceRatio>1.2?40000:20000,'Sample test fee (not agency data)']);
   if (id==='NH') rows.push(['requiredParking',1,'Illustrative minimum']);
   if (LAWS[id]?.adu) rows.push(['aduEligibleShare','20%','Test a smaller remaining share']);
   return rows;
@@ -3221,7 +3307,6 @@ function skeleton(states,tooltips) {
     ${slot('pill','span','sv-pill-row')}
   </div>
   <div class="sv-header-right">
-    <button type="button" class="sv-button sv-primary" data-act="tour">First time in State Deep Dive? 5-step legislator guide</button>
     <button type="button" class="sv-button" data-act="reset">Reset</button>
     <span class="sv-scope">Private units authorized by permit · 2027–31</span>
   </div>
@@ -3234,13 +3319,16 @@ function skeleton(states,tooltips) {
 </div>
 <div class="sv-screen">
   <p class="sv-problem" role="alert" hidden></p>
-  <nav class="sv-nav" aria-label="On this page">
-    ${[['changes','What matters most'],['math','How it works'],['evidence','Evidence and limits'],['custom','Try your data'],['next','What to collect']].map(([id,text],i)=>
-      `<button type="button" data-jump="#sv-sec-${id}"><span>${i+1}</span>${text}</button>`).join('')}
-  </nav>
+  <div class="sv-start">
+    <button type="button" class="sv-button sv-tour" data-act="tour">Click here for state view tour</button>
+    <nav class="sv-nav" aria-label="On this page">
+      ${[['changes','State outlook'],['math','How it works'],['evidence','Evidence and limits'],['custom','Try your data'],['next','What to collect']].map(([id,text],i)=>
+        `<button type="button" data-jump="#sv-sec-${id}"><span>${i+1}</span>${text}</button>`).join('')}
+    </nav>
+  </div>
 
   <section id="sv-sec-changes" aria-labelledby="sv-h-changes">
-    <h2 id="sv-h-changes" tabindex="-1">What matters most in ${slot('name-changes','span')} <span class="sv-period">2027–31</span></h2>
+    <h2 id="sv-h-changes" tabindex="-1">Five-year outlook for ${slot('name-changes','span')} <span class="sv-period">2027–31</span></h2>
     <div class="sv-card sv-hero" id="sv-hero">
       <div class="sv-hero-main">${slot('verdict','p','sv-verdict')}${slot('limit')}</div>
       ${slot('totals','div','sv-totals')}
@@ -3294,7 +3382,7 @@ function skeleton(states,tooltips) {
   </section>
 
   <section id="sv-sec-evidence" aria-labelledby="sv-h-evidence">
-    <h2 id="sv-h-evidence" tabindex="-1">What we know and what is uncertain in ${slot('name-evidence','span')}</h2>
+    <h2 id="sv-h-evidence" tabindex="-1">Data quality and key limits in ${slot('name-evidence','span')}</h2>
     <div id="sv-evidence-summary">${slot('uncertainty')}</div>
     <div class="sv-cards" id="sv-cards">
       ${['permits','homes','cost','transit','laws','census'].map(c=>slot('card-'+c,'article','sv-card')).join('')}
@@ -3343,7 +3431,7 @@ function skeleton(states,tooltips) {
   </section>
 
   <section id="sv-sec-next" aria-labelledby="sv-h-next">
-    <h2 id="sv-h-next" tabindex="-1">What data would sharpen this estimate for ${slot('name-next','span')}?</h2>
+    <h2 id="sv-h-next" tabindex="-1">Local records that would improve this estimate for ${slot('name-next','span')}</h2>
     <div class="sv-card" id="sv-next">
       <p class="sv-lead" id="sv-priorities">Check these five records with local agencies. Match the project type, geography and effective date before using a number.</p>
       ${slot('datasets','ol','sv-datasets')}
@@ -3365,11 +3453,12 @@ function totals(ev) {
   const {baseline,reform}=ev.pkg, top=Math.max(baseline,reform,1);
   return [['Current pace',baseline,'now'],['With reforms',reform,'reform']].map(([text,n,cls])=>
     `<div><span>${text}</span><i class="sv-bar sv-bar-${cls}" style="width:${plain(100*n/top)}%"></i><b>${fmt(n)}</b></div>`).join('')
-    +`<p class="sv-note">A duplex counts as two authorized units. Completions, changes in housing stock and effects on rents remain unknown.</p>`;
+    +`<p class="sv-note">Counts total permitted units (a duplex counts as two). Actual completions, net housing stock, and rent changes are outside this estimate.</p>`;
 }
 function range(ev) {
   const other=[.5,1,1.5].includes(ev.inputs.responseScale) ? '' : ` Using ${plain(ev.inputs.responseScale)}× now.`;
-  return `Only builder response changes in these tests. No probabilities are assigned.${other}`;
+  const cap=fasterIsPinned(ev)?`Baseline and Faster reach the same annual building cap. ${capExplanation(ev)} `:'';
+  return `${cap}These sensitivity cases vary builder response only; they are scenario tests, not statistical forecasts.${other}`;
 }
 function paceNote(ev) {
   const i=ev.inputs;
@@ -3405,12 +3494,12 @@ function combined(ev,d) {
   const clipped=ev.pkg.annual.some(y=>y.displaced<y.grossInduced*ev.inputs.displacement);
   return `<div class="sv-combined-grid"><dl>
     ${row('Sum of enabled changes alone',ev.allFiveSum,'sv-total')}
-    ${row('Effect of overlap and limits on savings',grossChange)}
-    ${row('Effect of sharing the annual limit',capacityChange)}
-    ${row('Effect of the change in displacement',offsetChange)}
+    ${row('Overlap &amp; combined-savings cap',grossChange)}
+    ${row('Shared annual building cap',capacityChange)}
+    ${row('Change in crowded-out projects',offsetChange)}
     ${row('Combined change',ev.pkg.difference,'sv-total')}
   </dl><div>
-    <p>${gapSentence(ev)} All reforms share an annual limit. ${capBinds(ev)?'The package reaches it.':'The package stays within it.'} A positive effect from displacement means fewer other units were lost.</p>
+    <p>${gapSentence(ev)} All reforms share an annual building cap. ${capBinds(ev)?'The package reaches it.':'The package stays within it.'} A positive change in crowded-out projects means fewer units were lost elsewhere.</p>
     <p>Rebuilding uses ${fmt(m.overlappingSitesRemoved,2)} sites also eligible for a backyard home. We remove ${fmt(m.todOverlapUnits,2)} duplicate transit units.${m.effectiveParkingSavingPerUnit<m.parkingSavingPerUnit?' Combined savings cannot exceed total cost.':''}</p>
     <p>${clipped?'The baseline limits how many units can be lost each year.':'The same substitution rate applies to both paths, so a smaller gross addition also loses fewer units at a positive rate.'} Lower fees or parking costs could make a station project viable. We do not estimate that extra interaction.</p>
   </div></div>`;
@@ -3455,7 +3544,7 @@ function calculation(ev,d,tips) {
 }
 
 const facts = rows => `<dl class="sv-facts">${rows.map(([k,v,mark=''])=>`<div><dt>${k}</dt><dd>${v}${mark}</dd></div>`).join('')}</dl>`;
-const caution = text => `<p class="sv-caution"><b>Check this.</b> ${text}</p>`;
+const caution = text => `<p class="sv-caution"><b>Worth checking:</b> ${text}</p>`;
 const own = (ev,key) => ev.userSuppliedKeys.has(key) ? ' '+badge('User-supplied') : '';
 const source = (ev,key) => own(ev,key) || (Math.abs(ev.inputs[key]-DEFAULTS[key])>1e-9 ? ' '+badge('Changed setting','plain') : '');
 
@@ -3498,6 +3587,7 @@ function costCard(ev,minnesota) {
 }
 function transitCard(ev) {
   const stops=ev.state.transit.majorTransitStops, listed=ev.rawState.transit.majorTransitStops;
+  const tests=stops?transitTests(ev):[];
   const note=STATION_NOTES[ev.state.id], mine=ev.userSuppliedKeys.has('majorTransitStops');
   return `<h3>Which stations count?</h3>${facts([
     ['Federal sites in 2025',fmt(listed)],
@@ -3505,7 +3595,8 @@ function transitCard(ev) {
     ['Additional units allowed per site',fmt(ev.inputs.todUnitsPerStop,2),source(ev,'todUnitsPerStop')]])}
     <p>The National Transit Database lists reported rail and bus rapid transit facilities. We match duplicate sites. Ordinary bus service and unreported stops fall outside this count.</p>
     ${stops?`<p>Transit alone at ${percent(ev.inputs.todUptake,1)} uptake, varying the extra legal units within half a mile.</p>
-      <ul class="sv-tests">${transitTests(ev).map(t=>`<li><span>${fmt(t.homes)} units per site</span><b>${signed(t.difference)}</b>${t.limited?'<small>Annual limit reached</small>':''}</li>`).join('')}</ul>`
+      <ul class="sv-tests">${tests.map(t=>`<li><span>${fmt(t.homes)} units per site</span><b>${signed(t.difference)}</b>${t.limited?'<small>Annual building cap reached</small>':''}</li>`).join('')}</ul>
+      ${tests.some(t=>t.limited)?`<p class="sv-note">${capExplanation(ev)}</p>`:''}`
       :`<p>${mine?zeroStations(ev):'The federal file has no qualifying sites. Other transit may exist.'} ${jump('#sv-f-majorTransitStops','Test a station count')}</p>`}
     ${note?caution(note):''}`;
 }
@@ -3610,7 +3701,7 @@ function brief(ev,isExample,d) {
   const n=esc(ev.state.name), limit=limitText(ev), gap=gapSentence(ev), changed=changeSummary(ev,isExample);
   return `<header><h1>${n} · Housing authorizations</h1><p>Private units authorized by permit, 2027–31</p></header>
     <p class="sv-brief-verdict">${esc(verdict(ev))} Total with reforms · ${fmt(ev.pkg.reform)} units.</p>
-    ${limit?`<p><b>Annual building limit reached.</b> ${esc(limit)}</p>`:''}
+    ${limit?`<p><b>Annual building cap reached.</b> ${esc(limit)}</p>`:''}
     <table><thead><tr><th>Reform</th><th>Setting in package</th><th>Alone</th><th>Added last</th></tr></thead><tbody>
       ${ORDER.map(k=>{const r=REFORMS[k];return `<tr><td>${r.label}</td><td>${ev.inputs[k]?`${reading(r.param,ev.inputs[r.param])} · ${r.slider.toLowerCase()}`:'Switched off'}</td><td>${signed(ev.singles[k].difference)}</td><td>${ev.inputs[k]?signed(d.added[k]):'—'}</td></tr>`;}).join('')}
       <tr class="sv-brief-total"><td>Combined package</td><td>${enabled(ev).length} of 5 reforms on</td><td colspan="2">${signed(ev.pkg.difference)} units</td></tr></tbody></table>
@@ -3713,11 +3804,11 @@ function mountStateView(containerEl,{store,tooltips={},createTour,onBackToNation
     put('uncertainty',uncertainty(ev));
 
     put('verdict',verdict(ev,s=>`<strong>${s}</strong>`));
-    put('limit',capBinds(ev)?`<p class="sv-caution"><b>Annual building limit reached.</b> ${esc(limitText(ev))}</p>`:'');
+    put('limit',capBinds(ev)?`<p class="sv-caution"><b>Annual building cap reached.</b> ${esc(limitText(ev))}</p>`:'');
     put('totals',totals(ev));
     for (const [key,,scale] of RESPONSES) {
       const r={slower:ev.slower,baseline:ev.baselinePace,faster:ev.faster}[key];
-      put('response-'+key,signed(r.difference)+(key==='faster'&&fasterIsPinned(ev)?' · annual limit reached':''));
+      put('response-'+key,signed(r.difference)+(key==='faster'&&fasterIsPinned(ev)?' · annual building cap reached':''));
       $(`[data-response="${key}"]`).setAttribute('aria-pressed',ev.inputs.responseScale===scale);
     }
     put('range',range(ev));
@@ -3967,11 +4058,11 @@ function mountStateView(containerEl,{store,tooltips={},createTour,onBackToNation
     hideToast();
     tour?.destroy?.();
     tour=createTour({id:'state-view-tour',steps:[
-      {target:()=>$('#sv-hero').offsetHeight<innerHeight-340?$('#sv-hero'):$('.sv-hero-main'),title:'Read the five-year change',body:`Compare ${name} with and without your package. A duplex counts as two housing units. Try the response buttons to see how much depends on builders taking up new opportunities.`},
-      {target:()=>$('#sv-drivers').offsetHeight<innerHeight-340?$('#sv-drivers'):($('.sv-driver-grid article')??$('#sv-drivers')),title:'Which reforms drive the result?',body:'Gross units come before the assumed loss of other permits. “Added last” shows how the total changes when that reform joins the others.'},
-      {target:'#sv-calculation .sv-stages',title:'Trace the arithmetic',body:'Start with the baseline. Look for duplicate requests, the annual limit and other units lost. Open the calculation below for eligibility, uptake and the yearly totals.'},
-      {target:'#sv-evidence-summary',title:'Separate facts from assumptions',body:'Compare the original permit count with a borrowed project budget and the assumptions you can change. Historical misses test only the baseline.'},
-      {target:()=>$('.sv-datasets').offsetHeight<innerHeight-320?$('.sv-datasets'):$('.sv-datasets li'),title:'Bring better local records',body:'Start with local project budgets. In “Try your own state data,” type a value or use one state’s CSV or JSON file. You can undo the change.'}
+      {target:()=>$('#sv-hero').offsetHeight<innerHeight-340?$('#sv-hero'):$('.sv-hero-main'),title:'Read the five-year change',body:`Compare ${name}’s 5-year permit baseline against your reform package. Toggle the slower and faster builder-response buttons to see how sensitive the total is to market uptake.`},
+      {target:()=>$('#sv-drivers').offsetHeight<innerHeight-340?$('#sv-drivers'):($('.sv-driver-grid article')??$('#sv-drivers')),title:'Which reforms drive the result?',body:'Gross units are counted before subtracting projects crowded out elsewhere. "Added last" shows how much a reform still contributes once the other policies are already in place.'},
+      {target:'#sv-calculation .sv-stages',title:'Trace the arithmetic',body:'Follow the numbers left to right from baseline to net change — seeing where overlap, the annual building cap, and crowd-out bite. Expand the math drawer below for year-by-year totals.'},
+      {target:'#sv-evidence-summary',title:'Separate facts from assumptions',body:'Check which figures come from federal records, which are borrowed benchmarks (like construction cost), and which are editable assumptions. Backtest error applies to the baseline only.'},
+      {target:'#sv-custom .sv-tabs',title:'Try your own state data',body:'Local construction costs usually move the needle most. Type your own numbers — or upload a quick CSV/JSON — in "Try your own state data." Every edit is reversible.'}
     ]});
     (tour.start??tour.open).call(tour);
   }
@@ -4061,7 +4152,7 @@ return {parseLocalDataText, mountStateView};
 const m20 = (() => {
 const {createAppStore} = m10;
 const {tooltips} = m9;
-const {createTour} = m11;
+const {createTour,welcomeTour} = m11;
 const {mountNationalView} = m18;
 const {mountStateView} = m19;
 const store=createAppStore();
@@ -4069,8 +4160,8 @@ const nationalRoot=document.getElementById('national-view-root');
 const stateRoot=document.getElementById('state-view-root');
 
 // The same National View as Fork A. It also owns the shared drawers.
-mountNationalView(nationalRoot,{store});
-mountStateView(stateRoot,{store,tooltips,createTour,onBackToNational:()=>store.setView('national')});
+const national=mountNationalView(nationalRoot,{store});
+const detail=mountStateView(stateRoot,{store,tooltips,createTour,onBackToNational:()=>store.setView('national')});
 
 // Fill the two slots that the National View leaves empty for this fork.
 let launcher, nationalY=0;
@@ -4089,7 +4180,7 @@ function addButton(place,text,className) {
   return button;
 }
 const quick=addButton('#step1-extra-action','Detailed state view →','sv-cta-quick');
-addButton('#map-footer-cta','Click here for detailed state view →','primary sv-cta');
+addButton('#map-footer-cta','Open detailed state view →','primary sv-cta');
 
 // One store drives both views, so switching only changes which one is visible.
 const nationalTitle=document.title;
@@ -4104,8 +4195,11 @@ store.subscribe(()=>{
   window.scrollTo({top:inState?0:nationalY,behavior:'instant'});
   const target=inState?document.getElementById('sv-h-changes'):(launcher??quick);
   target.focus({preventScroll:true});
-  if(!inState) target.scrollIntoView({block:'nearest',behavior:'instant'});
+  if(inState) welcomeTour('state',detail.openTour);
+  else target.scrollIntoView({block:'nearest',behavior:'instant'});
 });
+
+welcomeTour('national',national.openTour);
 return {};
 })();
 })();</script></body></html>

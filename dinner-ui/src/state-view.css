@@ -51,6 +51,10 @@
 .sv-card{min-width:0;padding:17px 20px;background:#fff;border:1px solid var(--sv-line);border-radius:11px}
 .sv-card+.sv-card{margin-top:12px}
 .sv-problem{padding:11px 14px;margin-bottom:12px;border:1px solid #c0644f;border-radius:8px;background:#fdf0ec;color:#7d2412}
+.sv-start{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}
+.sv-button.sv-tour{min-height:44px;padding:9px 18px;font-size:15px;font-weight:700;background:#C54B08;border-color:#C54B08;color:#fff}
+.sv-button.sv-tour:hover{background:#A43B04;border-color:#A43B04}
+.sv-button.sv-tour:focus-visible{outline:3px solid #2569b8;outline-offset:3px}
 .sv-nav{display:flex;flex-wrap:wrap;gap:4px 6px}
 .sv-nav button{display:flex;align-items:center;gap:7px;padding:5px 10px;border:0;background:none;color:var(--sv-accent);font-size:14px}
 .sv-nav button:hover{background:var(--sv-tint);text-decoration:underline;text-underline-offset:3px}
@@ -261,6 +265,7 @@
   .sv-datasets li>p:nth-of-type(n){grid-column:1;grid-row:auto}
 }
 @media(max-width:620px){
+  .sv-button.sv-tour{width:100%}
   .sv-header-center,.sv-header-right{flex-wrap:wrap}
   .sv-header-center{flex-basis:100%}
   .sv-scope{margin-left:0}

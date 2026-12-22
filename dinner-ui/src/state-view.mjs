@@ -332,10 +332,13 @@ function verdict(ev,strong=s=>s) {
   if (!d) return `The selected reforms leave ${n} at ${strong(base)} ${SCOPE}, unchanged from the baseline.`;
   return `${n} could authorize ${strong((d<0?fmt(-d):signed(d))+' '+(d<0?'fewer':'more'))} private housing units by permit over five years, ${percent(Math.abs(rate(ev)))} ${d<0?'below':'above'} the ${base} baseline.`;
 }
+function capExplanation(ev) {
+  return `Extra requests above ${plain(100*ev.inputs.capacityCap,4)}% of each year’s baseline drop out to reflect limits on crews, financing and infrastructure.`;
+}
 function limitText(ev) {
   if (!capBinds(ev)) return '';
   const lost=ev.pkg.accounting.capForegone;
-  return `The ${percent(ev.inputs.capacityCap,0)} annual limit removes ${fmt(lost)} requested units before substitution.${fasterIsPinned(ev)?' Faster and Baseline response both reach the same result.':''}`;
+  return `${capExplanation(ev)} This removes ${fmt(lost,2)} units over five years before crowd-out.${fasterIsPinned(ev)?' Faster and Baseline response both reach the same result.':''}`;
 }
 
 // The allocation and the added-last test answer different questions. Derive the
@@ -394,10 +397,10 @@ function transitTests(ev) {
 function exampleRows(raw,minnesota) {
   const cost=stateDefaults(raw).constructionCost, id=raw.id;
   const priceRatio=raw.market.medianHomeValue/minnesota.market.medianHomeValue;
-  if (id==='MN') return [['majorTransitStops',48,'Test excluding seven commuter rail records and rematching sites'],['baselineFee',30000,'Illustrative fee']];
-  const rows=[['constructionCost',id==='CA' ? 600000 : Math.round(cost*Math.min(1.9,Math.max(1.05,priceRatio))/10000)*10000,'Made-up cost, higher where homes sell for more']];
+  if (id==='MN') return [['majorTransitStops',48,'Test excluding seven commuter rail records and rematching sites'],['baselineFee',30000,'Sample test fee (not agency data)']];
+  const rows=[['constructionCost',id==='CA' ? 600000 : Math.round(cost*Math.min(1.9,Math.max(1.05,priceRatio))/10000)*10000,'Sample test cost (not agency data)']];
   if (id==='NE') rows.push(['majorTransitStops',27,'Omaha platforms reported as ordinary bus']);
-  else rows.push(['baselineFee',priceRatio>1.2?40000:20000,'Made-up local fee']);
+  else rows.push(['baselineFee',priceRatio>1.2?40000:20000,'Sample test fee (not agency data)']);
   if (id==='NH') rows.push(['requiredParking',1,'Illustrative minimum']);
   if (LAWS[id]?.adu) rows.push(['aduEligibleShare','20%','Test a smaller remaining share']);
   return rows;
@@ -436,7 +439,6 @@ function skeleton(states,tooltips) {
     ${slot('pill','span','sv-pill-row')}
   </div>
   <div class="sv-header-right">
-    <button type="button" class="sv-button sv-primary" data-act="tour">First time in State Deep Dive? 5-step legislator guide</button>
     <button type="button" class="sv-button" data-act="reset">Reset</button>
     <span class="sv-scope">Private units authorized by permit · 2027–31</span>
   </div>
@@ -449,13 +451,16 @@ function skeleton(states,tooltips) {
 </div>
 <div class="sv-screen">
   <p class="sv-problem" role="alert" hidden></p>
-  <nav class="sv-nav" aria-label="On this page">
-    ${[['changes','What matters most'],['math','How it works'],['evidence','Evidence and limits'],['custom','Try your data'],['next','What to collect']].map(([id,text],i)=>
-      `<button type="button" data-jump="#sv-sec-${id}"><span>${i+1}</span>${text}</button>`).join('')}
-  </nav>
+  <div class="sv-start">
+    <button type="button" class="sv-button sv-tour" data-act="tour">Click here for state view tour</button>
+    <nav class="sv-nav" aria-label="On this page">
+      ${[['changes','State outlook'],['math','How it works'],['evidence','Evidence and limits'],['custom','Try your data'],['next','What to collect']].map(([id,text],i)=>
+        `<button type="button" data-jump="#sv-sec-${id}"><span>${i+1}</span>${text}</button>`).join('')}
+    </nav>
+  </div>
 
   <section id="sv-sec-changes" aria-labelledby="sv-h-changes">
-    <h2 id="sv-h-changes" tabindex="-1">What matters most in ${slot('name-changes','span')} <span class="sv-period">2027–31</span></h2>
+    <h2 id="sv-h-changes" tabindex="-1">Five-year outlook for ${slot('name-changes','span')} <span class="sv-period">2027–31</span></h2>
     <div class="sv-card sv-hero" id="sv-hero">
       <div class="sv-hero-main">${slot('verdict','p','sv-verdict')}${slot('limit')}</div>
       ${slot('totals','div','sv-totals')}
@@ -509,7 +514,7 @@ function skeleton(states,tooltips) {
   </section>
 
   <section id="sv-sec-evidence" aria-labelledby="sv-h-evidence">
-    <h2 id="sv-h-evidence" tabindex="-1">What we know and what is uncertain in ${slot('name-evidence','span')}</h2>
+    <h2 id="sv-h-evidence" tabindex="-1">Data quality and key limits in ${slot('name-evidence','span')}</h2>
     <div id="sv-evidence-summary">${slot('uncertainty')}</div>
     <div class="sv-cards" id="sv-cards">
       ${['permits','homes','cost','transit','laws','census'].map(c=>slot('card-'+c,'article','sv-card')).join('')}
@@ -558,7 +563,7 @@ function skeleton(states,tooltips) {
   </section>
 
   <section id="sv-sec-next" aria-labelledby="sv-h-next">
-    <h2 id="sv-h-next" tabindex="-1">What data would sharpen this estimate for ${slot('name-next','span')}?</h2>
+    <h2 id="sv-h-next" tabindex="-1">Local records that would improve this estimate for ${slot('name-next','span')}</h2>
     <div class="sv-card" id="sv-next">
       <p class="sv-lead" id="sv-priorities">Check these five records with local agencies. Match the project type, geography and effective date before using a number.</p>
       ${slot('datasets','ol','sv-datasets')}
@@ -580,11 +585,12 @@ function totals(ev) {
   const {baseline,reform}=ev.pkg, top=Math.max(baseline,reform,1);
   return [['Current pace',baseline,'now'],['With reforms',reform,'reform']].map(([text,n,cls])=>
     `<div><span>${text}</span><i class="sv-bar sv-bar-${cls}" style="width:${plain(100*n/top)}%"></i><b>${fmt(n)}</b></div>`).join('')
-    +`<p class="sv-note">A duplex counts as two authorized units. Completions, changes in housing stock and effects on rents remain unknown.</p>`;
+    +`<p class="sv-note">Counts total permitted units (a duplex counts as two). Actual completions, net housing stock, and rent changes are outside this estimate.</p>`;
 }
 function range(ev) {
   const other=[.5,1,1.5].includes(ev.inputs.responseScale) ? '' : ` Using ${plain(ev.inputs.responseScale)}× now.`;
-  return `Only builder response changes in these tests. No probabilities are assigned.${other}`;
+  const cap=fasterIsPinned(ev)?`Baseline and Faster reach the same annual building cap. ${capExplanation(ev)} `:'';
+  return `${cap}These sensitivity cases vary builder response only; they are scenario tests, not statistical forecasts.${other}`;
 }
 function paceNote(ev) {
   const i=ev.inputs;
@@ -620,12 +626,12 @@ function combined(ev,d) {
   const clipped=ev.pkg.annual.some(y=>y.displaced<y.grossInduced*ev.inputs.displacement);
   return `<div class="sv-combined-grid"><dl>
     ${row('Sum of enabled changes alone',ev.allFiveSum,'sv-total')}
-    ${row('Effect of overlap and limits on savings',grossChange)}
-    ${row('Effect of sharing the annual limit',capacityChange)}
-    ${row('Effect of the change in displacement',offsetChange)}
+    ${row('Overlap &amp; combined-savings cap',grossChange)}
+    ${row('Shared annual building cap',capacityChange)}
+    ${row('Change in crowded-out projects',offsetChange)}
     ${row('Combined change',ev.pkg.difference,'sv-total')}
   </dl><div>
-    <p>${gapSentence(ev)} All reforms share an annual limit. ${capBinds(ev)?'The package reaches it.':'The package stays within it.'} A positive effect from displacement means fewer other units were lost.</p>
+    <p>${gapSentence(ev)} All reforms share an annual building cap. ${capBinds(ev)?'The package reaches it.':'The package stays within it.'} A positive change in crowded-out projects means fewer units were lost elsewhere.</p>
     <p>Rebuilding uses ${fmt(m.overlappingSitesRemoved,2)} sites also eligible for a backyard home. We remove ${fmt(m.todOverlapUnits,2)} duplicate transit units.${m.effectiveParkingSavingPerUnit<m.parkingSavingPerUnit?' Combined savings cannot exceed total cost.':''}</p>
     <p>${clipped?'The baseline limits how many units can be lost each year.':'The same substitution rate applies to both paths, so a smaller gross addition also loses fewer units at a positive rate.'} Lower fees or parking costs could make a station project viable. We do not estimate that extra interaction.</p>
   </div></div>`;
@@ -670,7 +676,7 @@ function calculation(ev,d,tips) {
 }
 
 const facts = rows => `<dl class="sv-facts">${rows.map(([k,v,mark=''])=>`<div><dt>${k}</dt><dd>${v}${mark}</dd></div>`).join('')}</dl>`;
-const caution = text => `<p class="sv-caution"><b>Check this.</b> ${text}</p>`;
+const caution = text => `<p class="sv-caution"><b>Worth checking:</b> ${text}</p>`;
 const own = (ev,key) => ev.userSuppliedKeys.has(key) ? ' '+badge('User-supplied') : '';
 const source = (ev,key) => own(ev,key) || (Math.abs(ev.inputs[key]-DEFAULTS[key])>1e-9 ? ' '+badge('Changed setting','plain') : '');
 
@@ -713,6 +719,7 @@ function costCard(ev,minnesota) {
 }
 function transitCard(ev) {
   const stops=ev.state.transit.majorTransitStops, listed=ev.rawState.transit.majorTransitStops;
+  const tests=stops?transitTests(ev):[];
   const note=STATION_NOTES[ev.state.id], mine=ev.userSuppliedKeys.has('majorTransitStops');
   return `<h3>Which stations count?</h3>${facts([
     ['Federal sites in 2025',fmt(listed)],
@@ -720,7 +727,8 @@ function transitCard(ev) {
     ['Additional units allowed per site',fmt(ev.inputs.todUnitsPerStop,2),source(ev,'todUnitsPerStop')]])}
     <p>The National Transit Database lists reported rail and bus rapid transit facilities. We match duplicate sites. Ordinary bus service and unreported stops fall outside this count.</p>
     ${stops?`<p>Transit alone at ${percent(ev.inputs.todUptake,1)} uptake, varying the extra legal units within half a mile.</p>
-      <ul class="sv-tests">${transitTests(ev).map(t=>`<li><span>${fmt(t.homes)} units per site</span><b>${signed(t.difference)}</b>${t.limited?'<small>Annual limit reached</small>':''}</li>`).join('')}</ul>`
+      <ul class="sv-tests">${tests.map(t=>`<li><span>${fmt(t.homes)} units per site</span><b>${signed(t.difference)}</b>${t.limited?'<small>Annual building cap reached</small>':''}</li>`).join('')}</ul>
+      ${tests.some(t=>t.limited)?`<p class="sv-note">${capExplanation(ev)}</p>`:''}`
       :`<p>${mine?zeroStations(ev):'The federal file has no qualifying sites. Other transit may exist.'} ${jump('#sv-f-majorTransitStops','Test a station count')}</p>`}
     ${note?caution(note):''}`;
 }
@@ -825,7 +833,7 @@ function brief(ev,isExample,d) {
   const n=esc(ev.state.name), limit=limitText(ev), gap=gapSentence(ev), changed=changeSummary(ev,isExample);
   return `<header><h1>${n} · Housing authorizations</h1><p>Private units authorized by permit, 2027–31</p></header>
     <p class="sv-brief-verdict">${esc(verdict(ev))} Total with reforms · ${fmt(ev.pkg.reform)} units.</p>
-    ${limit?`<p><b>Annual building limit reached.</b> ${esc(limit)}</p>`:''}
+    ${limit?`<p><b>Annual building cap reached.</b> ${esc(limit)}</p>`:''}
     <table><thead><tr><th>Reform</th><th>Setting in package</th><th>Alone</th><th>Added last</th></tr></thead><tbody>
       ${ORDER.map(k=>{const r=REFORMS[k];return `<tr><td>${r.label}</td><td>${ev.inputs[k]?`${reading(r.param,ev.inputs[r.param])} · ${r.slider.toLowerCase()}`:'Switched off'}</td><td>${signed(ev.singles[k].difference)}</td><td>${ev.inputs[k]?signed(d.added[k]):'—'}</td></tr>`;}).join('')}
       <tr class="sv-brief-total"><td>Combined package</td><td>${enabled(ev).length} of 5 reforms on</td><td colspan="2">${signed(ev.pkg.difference)} units</td></tr></tbody></table>
@@ -928,11 +936,11 @@ export function mountStateView(containerEl,{store,tooltips={},createTour,onBackT
     put('uncertainty',uncertainty(ev));
 
     put('verdict',verdict(ev,s=>`<strong>${s}</strong>`));
-    put('limit',capBinds(ev)?`<p class="sv-caution"><b>Annual building limit reached.</b> ${esc(limitText(ev))}</p>`:'');
+    put('limit',capBinds(ev)?`<p class="sv-caution"><b>Annual building cap reached.</b> ${esc(limitText(ev))}</p>`:'');
     put('totals',totals(ev));
     for (const [key,,scale] of RESPONSES) {
       const r={slower:ev.slower,baseline:ev.baselinePace,faster:ev.faster}[key];
-      put('response-'+key,signed(r.difference)+(key==='faster'&&fasterIsPinned(ev)?' · annual limit reached':''));
+      put('response-'+key,signed(r.difference)+(key==='faster'&&fasterIsPinned(ev)?' · annual building cap reached':''));
       $(`[data-response="${key}"]`).setAttribute('aria-pressed',ev.inputs.responseScale===scale);
     }
     put('range',range(ev));
@@ -1182,11 +1190,11 @@ export function mountStateView(containerEl,{store,tooltips={},createTour,onBackT
     hideToast();
     tour?.destroy?.();
     tour=createTour({id:'state-view-tour',steps:[
-      {target:()=>$('#sv-hero').offsetHeight<innerHeight-340?$('#sv-hero'):$('.sv-hero-main'),title:'Read the five-year change',body:`Compare ${name} with and without your package. A duplex counts as two housing units. Try the response buttons to see how much depends on builders taking up new opportunities.`},
-      {target:()=>$('#sv-drivers').offsetHeight<innerHeight-340?$('#sv-drivers'):($('.sv-driver-grid article')??$('#sv-drivers')),title:'Which reforms drive the result?',body:'Gross units come before the assumed loss of other permits. “Added last” shows how the total changes when that reform joins the others.'},
-      {target:'#sv-calculation .sv-stages',title:'Trace the arithmetic',body:'Start with the baseline. Look for duplicate requests, the annual limit and other units lost. Open the calculation below for eligibility, uptake and the yearly totals.'},
-      {target:'#sv-evidence-summary',title:'Separate facts from assumptions',body:'Compare the original permit count with a borrowed project budget and the assumptions you can change. Historical misses test only the baseline.'},
-      {target:()=>$('.sv-datasets').offsetHeight<innerHeight-320?$('.sv-datasets'):$('.sv-datasets li'),title:'Bring better local records',body:'Start with local project budgets. In “Try your own state data,” type a value or use one state’s CSV or JSON file. You can undo the change.'}
+      {target:()=>$('#sv-hero').offsetHeight<innerHeight-340?$('#sv-hero'):$('.sv-hero-main'),title:'Read the five-year change',body:`Compare ${name}’s 5-year permit baseline against your reform package. Toggle the slower and faster builder-response buttons to see how sensitive the total is to market uptake.`},
+      {target:()=>$('#sv-drivers').offsetHeight<innerHeight-340?$('#sv-drivers'):($('.sv-driver-grid article')??$('#sv-drivers')),title:'Which reforms drive the result?',body:'Gross units are counted before subtracting projects crowded out elsewhere. "Added last" shows how much a reform still contributes once the other policies are already in place.'},
+      {target:'#sv-calculation .sv-stages',title:'Trace the arithmetic',body:'Follow the numbers left to right from baseline to net change — seeing where overlap, the annual building cap, and crowd-out bite. Expand the math drawer below for year-by-year totals.'},
+      {target:'#sv-evidence-summary',title:'Separate facts from assumptions',body:'Check which figures come from federal records, which are borrowed benchmarks (like construction cost), and which are editable assumptions. Backtest error applies to the baseline only.'},
+      {target:'#sv-custom .sv-tabs',title:'Try your own state data',body:'Local construction costs usually move the needle most. Type your own numbers — or upload a quick CSV/JSON — in "Try your own state data." Every edit is reversible.'}
     ]});
     (tour.start??tour.open).call(tour);
   }

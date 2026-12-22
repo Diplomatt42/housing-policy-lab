@@ -47,3 +47,12 @@
  .hpl-tour button{padding:7px}
  .hpl-tour [data-next]{min-width:60px}
 }
+
+.hpl-welcome{position:fixed;inset:0;margin:auto;padding:clamp(22px,4vw,36px);width:min(470px,92vw);max-height:90dvh;border-radius:18px;background:white;text-align:center;box-shadow:0 18px 70px #091d2a55}
+.hpl-welcome::backdrop{background:#091d2abd}
+.hpl-welcome h2{font:600 clamp(22px,2.2vw,28px)/1.25 var(--serif);letter-spacing:-.025em;text-wrap:balance}
+.hpl-welcome div{display:flex;justify-content:center;gap:14px;margin-top:25px}
+.hpl-welcome button{min-height:44px;width:112px;font-size:17px}
+.hpl-welcome [data-yes]{background:#c54b08;border-color:#c54b08;color:white}
+.hpl-welcome [data-yes]:hover{background:#9e3900}
+@media print{.hpl-welcome{display:none!important}}

@@ -98,3 +98,44 @@ export function createTour({id,steps,onComplete,onSkip}) {
   };
   return {start,open:start,skip:()=>end(),close:()=>end(),destroy(){end();dialog.remove();}};
 }
+
+const welcomed=new Set();
+export function welcomeTour(view,openTour) {
+  const state=view==='state';
+  const key='housing-policy-lab:tour:'+location.pathname+':'+view;
+  if(welcomed.has(key))return;
+  try { if(sessionStorage.getItem(key))return; } catch { /* Local files can block storage. */ }
+  const trigger=document.querySelector(state?'[data-act="tour"]':'[data-tour]');
+  if(!trigger)return;
+  const prompt=document.createElement('dialog');
+  prompt.className='hpl-welcome';
+  prompt.setAttribute('aria-labelledby','welcome-question');
+  prompt.innerHTML='<h2 id="welcome-question"></h2><div><button type="button" data-yes>Yes</button><button type="button" data-no>No</button></div>';
+  prompt.querySelector('h2').textContent=state
+    ?'Here for the first time? Would you like a 5-step tour of how to use the state view?'
+    :'Here for the first time? Would you like a 4-step tour of how to use the tool?';
+  document.body.append(prompt);
+  let closing=false;
+  function answer(yes) {
+    if(closing)return;
+    closing=true;
+    function finish(){
+      prompt.close();
+      prompt.remove();
+      trigger.focus({preventScroll:true});
+      if(yes)openTour();
+    }
+    if(!yes && prompt.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const a=prompt.getBoundingClientRect(),b=trigger.getBoundingClientRect();
+      const dx=b.left+b.width/2-a.left-a.width/2,dy=b.top+b.height/2-a.top-a.height/2;
+      prompt.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translate('+dx+'px,'+dy+'px) scale(.14)'}],
+        {duration:220,easing:'ease-in',fill:'forwards'}).finished.then(finish,finish);
+    }else finish();
+  }
+  prompt.querySelector('[data-yes]').onclick=()=>answer(true);
+  prompt.querySelector('[data-no]').onclick=()=>answer(false);
+  prompt.oncancel=e=>{e.preventDefault();answer(false);};
+  prompt.showModal();
+  welcomed.add(key);
+  try {sessionStorage.setItem(key,'seen');} catch { /* The in-memory guard still applies. */ }
+}

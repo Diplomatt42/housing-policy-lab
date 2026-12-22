@@ -32,15 +32,16 @@ function card(id) {
 const segment=(key,title,choices)=>`<div class="seg" role="group" aria-label="${title}">${Object.entries(choices).map(([v,t])=>`<button data-${key}="${v}">${t}</button>`).join('')}</div>`;
 function workspace() {
   return `<header class="mast"><div class="line"><div class="brand"><svg aria-hidden="true" width="26" height="23" viewBox="0 0 40 36" fill="currentColor"><path d="M1 13 15 2l14 11v20H18V20h-6v13H1z"/><path opacity=".56" d="M20 2L23 0l16 12v21h-7V11z"/></svg> Housing Policy Lab</div>
-    <span class="badge">Private housing units authorized by building permits · <span style="white-space:nowrap">2027–31</span></span>
-    <button class="primary" data-tour>${icon('play',15)} First time here? Quick 4-step tour</button>
-    <button data-reset title="Reset shared assumptions and this state's local numbers">${icon('history',15)} Reset</button></div>
-    <div class="story"><h1>Housing supply is limited.</h1><p>See how five pro-supply reforms could change five-year building permits in every state.</p></div></header>
+    <button class="primary" data-tour>${icon('play',15)} Click here for site tour</button>
+    <div class="mast-tools">
+      <span class="badge">Private housing units authorized by building permits · <span style="white-space:nowrap">2027–31</span></span>
+    <button data-reset title="Reset shared assumptions and this state's local numbers">${icon('history',15)} Reset</button></div></div>
+    <div class="story"><h1>How much housing could zoning and cost reforms add?</h1><p>Test five state housing reforms against a 5-year baseline in all 50 states and DC.</p></div></header>
     <section class="pick" data-step="1">${step(1,'Pick a state')}<select aria-label="Pick a state" id="state">${states.map(st=>`<option value="${st.id}">${st.name}</option>`).join('')}</select>
     <div id="highlights"></div><div id="step1-extra-action"></div></section>
     <div class="national-feedback" hidden><span role="status"></span><button data-undo>Undo reset</button><button aria-label="Close message" data-close-message>×</button></div>
     <div class="workspace">
-      <section class="build" data-step="2"><div>${step(2,'Build & tune reforms')}<p>Switches apply nationwide. Cards show each reform alone.</p></div>
+      <section class="build" data-step="2"><div>${step(2,'Build & tune reforms')}<p>Toggle reforms nationwide. Each card previews its standalone impact.</p></div>
         ${POLICY_ORDER.map(card).join('')}</section>
       <section class="panel impact" data-step="3">
         <div class="impact-head">${step(3,'5-year impact vs. baseline')}
@@ -50,7 +51,7 @@ function workspace() {
         <div id="bars"></div>
         <section class="why-package">
           <h3>Why combined policies differ from adding them up</h3>
-          <p>The model removes possible repeats on shared lots and near transit. All reforms share one annual limit.</p>
+          <p>Because reforms overlap on the same lots and near transit, the model avoids double-counting and applies one shared annual building cap.</p>
           <details><summary>See the math <span id="gap"></span></summary><div id="explain"></div></details>
         </section>
         <p class="teardowns"></p>
@@ -67,18 +68,19 @@ function workspace() {
             <div class="method">Baseline pace ${segment('method','Baseline pace',{'latest-year':'2025','mean-last-three':'3-yr avg'})}</div>
           </div>
           <div class="market-controls">
-            <div class="line pace"><div><b>Builder response ${info('responseScale')}</b><div class="pace-note"></div></div>
+            <div class="line pace"><div><b>Builder response ${info('responseScale')}</b></div>
               ${segment('pace','Builder response',{slower:'Slower 0.5×',baseline:'Baseline 1×',faster:'Faster 1.5×'})}</div>
+            <div class="pace-note" role="status"></div>
             <div class="cost">
               ${slider('constructionCost')}
               <div class="cost-actions"><button data-enter aria-expanded="false">Enter exact cost</button><button data-restore>Restore</button></div>
               <form hidden><label>$ <input type="number" aria-label="Development cost in dollars" min="100000" max="1000000" step="any" required></label>
                 <button class="primary">Apply</button> <button type="button" data-cancel>Cancel</button><p role="alert"></p></form>
-              <p>Only 30% of a Minneapolis budget varies with state wages. Edit this state’s cost.</p>
+              <p>Starting costs adapt a Minneapolis benchmark (30% adjusted by state wages). Replace it with your state's actual construction cost if you have it.</p>
             </div>
             <div class="timing">${slider('capacityCap')}${slider('lagYears')}</div>
           </div>
-          <div class="checks"><div><b>Past 5-year miss</b><p id="miss"></p></div>
+          <div class="checks"><div><b>Baseline backtest error</b><p id="miss"></p></div>
             <div><b>Existing laws</b><p id="law"></p></div>
             <div><b>Local data check</b><p id="quality"></p></div></div>
           <div class="actions"><button class="primary" data-drawer="uncertainty">${icon('book',16)} Explore Uncertainty & Data Quality</button>
@@ -86,11 +88,15 @@ function workspace() {
         </section>
       </div>
     </div>
-    <footer>Model 1.3.0 · Counts units in new private buildings. Scenarios cannot predict completions, net stock, rents or causal effects. Shared settings apply nationwide unless replaced locally.</footer>`;
+    <footer>Model 1.3.0 · Measures permitted private housing units — not finished homes, net stock, rents, or causal proof. Shared settings apply nationwide unless overridden for a state.</footer>`;
 }
 
 const ratio=r=>r.baseline?r.difference/r.baseline:0;
-const limitBadge='<span class="warning">Annual limit reached</span>';
+function capNotice(inputs,fasterOnly) {
+  const cap=inputs.capacityCap.toLocaleString('en-US',{style:'percent',maximumFractionDigits:6});
+  const label=fasterOnly?'Annual building cap reached at faster response':'Annual building cap reached';
+  return `<span class="warning">${label}</span> Extra requests above ${cap} of the annual baseline drop out because crews, financing and infrastructure are limited.`;
+}
 const decimal=n=>n&&Math.abs(n)<.005?delta(n):n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const unitCount=n=>n>0&&n<.5?delta(n).slice(1):fmt(n);
 
@@ -141,7 +147,7 @@ function chart(c,s) {
 
 function cue(c) {
   const {id}=c.state;
-  if(id==='CA'||id==='NY')return c.inputs.costPinned?'Using your local cost.':'Borrowed Minneapolis cost. Try a local budget.';
+  if(id==='CA'||id==='NY')return c.inputs.costPinned?'Using your local cost.':'Borrowed Minneapolis cost.';
   if(['DC','MD','PA','HI','ME','NJ','MS'].includes(id))return quality(c,true);
   if(!c.state.transit.majorTransitStops)return 'No qualifying transit sites in this scenario.';
   if(c.tierInfo.lawNote)return 'Check existing rights before counting new ones.';
@@ -165,13 +171,13 @@ function accounting(c) {
   return line('Sum of enabled reforms separately',c.allFiveSum)
     +line('Combined package',c.pkg.difference)+line('Difference (sum minus package)',Math.abs(c.gapVsSum)<1e-8?0:c.gapVsSum)
     +'<p>Add these effects to the separate total to reach the package. A positive effect from displacement means fewer other units were lost.</p>'
-    +line('Effect of overlap and limits on savings',jointRequests-requests,true)
-    +line('Effect of sharing the annual limit',sum('capForegone')-a.capForegone,true)
-    +line('Effect of the change in displacement',sum('displaced')-a.displaced,true)
+    +line('Overlap &amp; combined-savings cap',jointRequests-requests,true)
+    +line('Shared annual building cap',sum('capForegone')-a.capForegone,true)
+    +line('Change in crowded-out projects',sum('displaced')-a.displaced,true)
     +`<p>In the package, ${decimal(jointRequests)} requests minus ${decimal(a.capForegone)} above the limit leave ${decimal(a.grossInduced)} gross units. Subtract ${decimal(a.displaced)} displaced units for ${decimal(c.pkg.difference)}. Figures round separately.</p>`
     +packageExplanation(c.state.name,c.capActive)
     +'<p>The response tests use 0.5× and 1.5× with the same delay and baseline. These are scenarios with no assigned probability. Custom responses can fall outside this span.</p>'
-    +(c.fasterPinnedByCap?'<p><b>Why Faster matches the baseline response.</b> Both runs reach the annual limit and show the same rounded change. The no-reform baseline is a separate comparison.</p>':'')
+    +(c.fasterPinnedByCap?'<p><b>Why Faster matches the baseline response.</b> Both runs reach the annual building cap and show the same rounded change. The no-reform baseline is a separate comparison.</p>':'')
     +'<table class="range-table"><caption>Five-year change in authorized units</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Slower</th><th scope="col">Faster</th></tr></thead><tbody>'
     +[['Package',c],...POLICY_ORDER.map(k=>[POLICY_META[k].short+' alone',c.singleRanges[k]])]
        .map(([label,test])=>`<tr><th scope="row">${label}</th><td>${escapeText(delta(test.slower.difference))}</td><td>${escapeText(delta(test.faster.difference))}</td></tr>`).join('')
@@ -211,11 +217,11 @@ function renderResults(q,c,s) {
     (ownStops?'0 stations entered.':'0 federally reported qualifying sites.')+' No change.';
   q('[data-restore]').hidden=!inputs.costPinned;
   q('.pace-note').innerHTML=[
-    c.capActive?limitBadge:faster.accounting.capForegone>0?'Faster reaches the limit.':'',
+    c.capActive||faster.accounting.capForegone>0?capNotice(inputs,!c.capActive):'',
     ![.5,1,1.5].includes(inputs.responseScale)?'Custom · '+inputs.responseScale+'×':'',
     inputs.displacement>1?'Displacement over 100%':''
   ].filter(Boolean).join('<br>');
-  q('.pace-note').title=c.fasterPinnedByCap?'Baseline and Faster both reach the annual limit and show the same rounded change.':'';
+  q('.pace-note').title=c.fasterPinnedByCap?'Baseline and Faster both reach the annual building cap and show the same rounded change.':'';
   q('#miss').textContent=(100*c.historyMiss).toFixed(1)+'% average error in 8 past tests.';
   q('#law').textContent=lawText(c,true);
   q('#quality').textContent=quality(c,true);
@@ -230,10 +236,10 @@ export function mountNationalView(container,{store}) {
   const drawers=mountDrawers(store);
   bindControls(container,store,signal);
   const tour=createTour({id:'national-tour',steps:[
-    {target:q('.pick'),title:'Pick a state',body:'Choose here or on the map. The baseline extends the recent permit pace for five years. A duplex counts as two units, even on one permit.'},
-    {target:q('.policy'),title:'Build & tune reforms',body:'Switch reforms on or off and move a slider. Each card shows that reform alone. Select ⓘ to see why a value was chosen.'},
-    {target:()=>innerWidth>1150&&q('.impact').offsetHeight<innerHeight-25?q('.impact'):q('.impact-head'),title:'Compare the five-year change',body:'Read the package first. Choose Added units only for a closer comparison. Brackets show what happens if builders respond more slowly or quickly.'},
-    {target:()=>q('.market').offsetHeight<innerHeight-320?q('.market'):q('.market-controls'),title:'Test the market and evidence',body:'Try a local budget or a different delay. Cost edits stay in this state. Open the evidence and all 26 assumptions to check the result.'}
+    {target:q('.pick'),title:'Pick a state',body:'Select any state here or on the map. The baseline projects recent building-permit pace over five years (counting total units — so a duplex counts as two).'},
+    {target:q('.build'),title:'Build & tune reforms',body:'Turn reforms on or off and adjust the sliders. Each card shows that policy on its own; click ⓘ to see where each default comes from.'},
+    {target:()=>innerWidth>1150&&q('.impact').offsetHeight<innerHeight-25?q('.impact'):q('.impact-head'),title:'Compare the five-year change',body:'Start with the combined package bar, or switch to "Added units only" to compare reforms up close. The range brackets test slower (0.5×) and faster (1.5×) builder responses.'},
+    {target:()=>q('.market').offsetHeight<innerHeight-320?q('.market'):q('.market-controls'),title:'Test the market and evidence',body:"Replace the default Minneapolis-based construction cost with your state's actual cost per unit, or adjust timing and annual building limits. Cost edits stay local to this state; open the drawers below to inspect data quality and all 26 settings."}
   ]});
   function openTour(){tour.start();}
   function render() {
