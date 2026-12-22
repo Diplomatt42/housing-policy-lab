@@ -1,0 +1,331 @@
+{
+  "version": "1.1.0",
+  "asOf": "2026-11-23",
+  "scope": "Auditable input references for portable deterministic scenarios; no policy response is causally calibrated.",
+  "rangeConvention": "plausibleRange records editable diagnostic scenario bounds unless rangeType explicitly says otherwise. These bounds are not confidence intervals, prediction intervals, empirical coverage claims, or recommendations for a particular state. Engine validation limits are separately defined in PARAMETERS.",
+  "constructionLaborCostShare": {
+    "value": 0.30,
+    "meaning": "Illustrative share of the Minnesota all-in cost exposed to regional occupational pay. The remaining 70% stays at the Minnesota reference. Edit constructionCost to override the entire transfer.",
+    "limit": "OEWS measures employee wages, including extraction occupations. It does not measure residential bids, total compensation, land prices or the labor share of this prototype."
+  },
+  "parameters": {
+    "todUnitsPerStop": {
+      "defaultValue": 100,
+      "sourceId": "scenario-design",
+      "evidenceClass": "editable legal-capacity assumption",
+      "plausibleRange": [0, 2000],
+      "rationale": "Illustrate 100 additional developable housing units per reported station within a half mile after higher allowable height or floor area ratio. Enter only capacity above current law, assigning shared station catchments once.",
+      "transferLimit": "The state station inventory does not identify parcels, baseline zoning, overlapping walksheds, developable land or the size of the zoning change."
+    },
+    "todUptake": {
+      "defaultValue": 0.05,
+      "sourceId": "scenario-design",
+      "evidenceClass": "editable five-year realization assumption",
+      "plausibleRange": [0, 1],
+      "rationale": "With neutral economics, five fully active years and no overlap, request five permits per 100 additional developable units.",
+      "transferLimit": "A station filing supplies no estimate of owner participation, timing or financial feasibility."
+    },
+    "todOverlapShare": {
+      "defaultValue": 0.25,
+      "sourceId": "scenario-design",
+      "evidenceClass": "editable joint-policy overlap assumption",
+      "plausibleRange": [0, 1],
+      "rationale": "In a joint scenario assign one quarter of TOD requests to potential duplicates with realized ADU and middle-housing requests. Remove at most the available requests in those channels.",
+      "transferLimit": "Duplicate housing units are a scenario convention. No parcel zoning join measures shared opportunities."
+    },
+    "annualGrowth": {
+      "defaultValue": 0,
+      "sourceId": "scenario-design",
+      "evidenceClass": "editable scenario assumption",
+      "plausibleRange": [-0.15, 0.15],
+      "rationale": "Zero holds the annual baseline flow constant. The optional HPI trend weight applies only to policy realization. Both baseline and reform use the same growth assumption.",
+      "transferLimit": "Historical HPI appreciation and permit growth measure different outcomes. Neither establishes future annual production growth."
+    },
+    "marketFactor": {
+      "defaultValue": 1,
+      "sourceId": "scenario-design",
+      "evidenceClass": "editable scenario assumption",
+      "plausibleRange": [0.25, 2],
+      "rationale": "One adds no discretionary market scaling. Users may test shared market conditions explicitly.",
+      "transferLimit": "This multiplier is not an observed economic index or an estimated supply response."
+    },
+    "aduEligibleShare": {
+      "defaultValue": 0.6,
+      "sourceId": "exposure-reference",
+      "evidenceClass": "editable scenario assumption; denominator unmeasured",
+      "plausibleRange": [0, 1],
+      "rationale": "Retains an explicit residual eligibility assumption. ACS one-unit stock supplies scale, while local reform records show why existing permissions must be removed from incremental opportunity.",
+      "transferLimit": "Housing units are not legal parcels. The observed 20.991% Minnesota stock coverage and national jurisdiction coverage bounds cannot be converted into eligible-site shares; neither supports 60% as an estimate."
+    },
+    "middleEligibleShare": {
+      "defaultValue": 0.7,
+      "sourceId": "exposure-reference",
+      "evidenceClass": "editable scenario assumption; denominator unmeasured",
+      "plausibleRange": [0, 1],
+      "rationale": "Retains an explicit share for parcels currently restricted to single-family use, as required by the official benchmark.",
+      "transferLimit": "Already duplex- or triplex-permitted parcels are outside this benchmark target. An incomplete six-unit permission or an unaudited jurisdiction does not prove new eligibility. No statewide eligible-parcel denominator supports 70%."
+    },
+    "aduUptake": {
+      "defaultValue": 0.003,
+      "sourceId": "mn-production",
+      "evidenceClass": "editable scenario assumption; not calibrated",
+      "plausibleRange": [0, 0.05],
+      "rationale": "The five-active-year realization rate remains an assumption. Minneapolis and Saint Paul administrative ADU counts provide descriptive scale only.",
+      "transferLimit": "Counts mix construction forms, lack newly eligible denominators and have no counterfactual. California ADU-to-BPS ratios in the reference package compare incompatible universes and are not uptake coefficients."
+    },
+    "middleUptake": {
+      "defaultValue": 0.001,
+      "sourceId": "mn-production",
+      "evidenceClass": "editable scenario assumption; not calibrated",
+      "plausibleRange": [0, 0.05],
+      "rationale": "Retains a five-active-year redevelopment assumption distinct from observed units per building.",
+      "transferLimit": "Local permit totals include previously eligible sites and omit separate five- and six-unit counts. Neither local before/after changes nor published citywide comparisons establish this newly eligible-site rate."
+    },
+    "middleUnits": {
+      "defaultValue": 3,
+      "sourceId": "mn-project-size",
+      "evidenceClass": "editable scenario assumption informed by local descriptive anchor",
+      "plausibleRange": [2, 6],
+      "rangeType": "official benchmark unit-count bounds; not empirical uncertainty",
+      "rationale": "Three is a transparent rounded illustrative project mix near the local 225/87 = 2.5862 units per building anchor. The exact 2.5862 reference remains distinguishable from the selected 3.0 default and full legal 2–6 range.",
+      "transferLimit": "The observation covers Minneapolis 2–4-unit buildings permitted in 2020–2024, not statewide newly eligible 2–6-unit projects. Fractional means are valid mixes; they do not imply fractional dwellings at an individual site."
+    },
+    "parkingAffectedShare": {
+      "defaultValue": 0.5,
+      "sourceId": "mn-parking-flow",
+      "evidenceClass": "editable scenario assumption; binding exposure unmeasured",
+      "plausibleRange": [0, 1],
+      "rationale": "Retains 50% as a hypothetical binding share. The matched 2023–2025 BPS reference is 63,170/67,527 = 93.548% of Minnesota permit units outside Minneapolis and Saint Paul, which had removed minimums before that window.",
+      "transferLimit": "The 93.548% remainder is neither measured binding exposure nor a hard future ceiling. The reference panel bounds broad legal coverage at 12.742% to 100% using fixed 2010 housing-unit weights in 2025. Those stock weights do not measure binding rules on new production. PRN map entries lack a matched permit-flow denominator; population and jurisdiction counts cannot substitute."
+    },
+    "requiredParking": {
+      "defaultValue": 1.5,
+      "sourceId": "mn-parking-requirements",
+      "evidenceClass": "editable scenario assumption",
+      "plausibleRange": [0, 3],
+      "rationale": "A hypothetical 1.5 spaces/unit is maintained to define the cost reconstruction consistently with the selected local reference profile.",
+      "transferLimit": "Historical Saint Paul requirements varied by bedroom count and were removed in 2021. No statewide current binding minimum is estimated; apply this value only to the assumed affected flow."
+    },
+    "voluntaryParking": {
+      "defaultValue": 0.6,
+      "sourceId": "mn-feasibility",
+      "evidenceClass": "locally informed consultant assumption transferred as editable illustration",
+      "plausibleRange": [0, 3],
+      "rationale": "The Minneapolis 2024 rental prototypes use 0.6 spaces/unit; ownership prototypes use 1.0. The selected rental reference forms a consistent cost illustration.",
+      "transferLimit": "Neither is a statewide observed post-reform mean. Seattle and Buffalo studies support heterogeneous retained parking, not this exact ratio; a share of projects with any or zero parking is not spaces per housing unit."
+    },
+    "parkingCost": {
+      "defaultValue": 32000,
+      "sourceId": "mn-feasibility",
+      "evidenceClass": "locally informed consultant assumption transferred as editable illustration",
+      "plausibleRange": [0, 100000],
+      "rationale": "The Minneapolis consultant study uses $32,000 per parking stall from stakeholder interviews. Dollar inputs are nominal 2024 references, without automatic inflation adjustment.",
+      "transferLimit": "Prototype average stall cost is not necessarily the marginal avoided cost of removing some stalls. Surface, structured and underground parking differ; no statewide cost distribution or empirical range is asserted."
+    },
+    "constructionCost": {
+      "defaultValue": 314048,
+      "sourceId": "mn-feasibility",
+      "evidenceClass": "consultant pro forma output plus explicit scenario cost reconstruction",
+      "plausibleRange": [100000, 1000000],
+      "rationale": "Minnesota is the wage-index reference. For another state multiply $314,048 by (0.70 + 0.30 × state/Minnesota median hourly pay). The 30% share is illustrative. The six-story 100-unit rental prototype reports $285,248/unit at 0.6 parking spaces/unit. The selected hypothetical baseline is 285248 + (1.5 - 0.6) × 32000 = $314,048/unit. For the combined scenario, this editable all-in denominator is defined to include the separately assumed $50,000/unit fee benchmark already, so fee savings are not added twice.",
+      "transferLimit": "The study does not establish a $50,000 prototype fee, a 1.5-space current requirement, or linear avoided cost. This is a coherent accounting convention, not a fully re-costed appraisal. Original rental prototype costs span $249,711–$337,561/unit; they are not observed statewide, ADU, or 2–6-unit costs."
+    },
+    "costElasticity": {
+      "defaultValue": 0.5,
+      "sourceId": "parking-research",
+      "evidenceClass": "editable scenario assumption; not calibrated",
+      "plausibleRange": [0, 3],
+      "rationale": "A half-proportional response is retained for scenario exploration, including zero response. Published parking studies document provision and regulatory counterfactuals rather than a portable permit-cost elasticity.",
+      "transferLimit": "Seattle's 40% fewer spaces and Buffalo mixed-use projects' 53% fewer spaces are not housing-production effects. Local pro formas may remain infeasible after savings. This elasticity must not be described as inferred from those studies."
+    },
+    "displacement": {
+      "defaultValue": 0.2,
+      "sourceId": "scenario-design",
+      "evidenceClass": "editable scenario assumption; not calibrated",
+      "plausibleRange": [0, 1.5],
+      "rationale": "The default deducts one other baseline permit per five gross induced permits. Values above one intentionally permit negative stress cases.",
+      "transferLimit": "This is foregone permit production, not resident displacement or demolition. No measured causal crowd-out fraction is available."
+    },
+    "lagYears": {
+      "defaultValue": 1,
+      "sourceId": "scenario-design",
+      "evidenceClass": "editable scenario assumption; not calibrated",
+      "plausibleRange": [0, 5],
+      "rationale": "One year of implementation delay leaves four active years in a five-year scenario.",
+      "transferLimit": "Adoption, effective date, application, authorization and completion differ. This is not an estimated local processing-time or construction-time distribution."
+    },
+    "capacityCap": {
+      "defaultValue": 0.25,
+      "sourceId": "scenario-design",
+      "evidenceClass": "editable scenario assumption; not calibrated",
+      "plausibleRange": [0, 1],
+      "rationale": "Caps combined incremental permit production at 25% of each year's baseline flow, making shared capacity explicit.",
+      "transferLimit": "No measured labor, credit, material or infrastructure capacity estimate supports 25%. Production above the cap is foregone within this scenario, not queued automatically."
+    },
+    "responseScale": {
+      "defaultValue": 1,
+      "sourceId": "scenario-design",
+      "evidenceClass": "editable scenario assumption",
+      "plausibleRange": [0, 3],
+      "rationale": "One leaves selected response assumptions unchanged; zero provides a no-realization case.",
+      "transferLimit": "The multiplier is not a probability or an additional observed response coefficient."
+    },
+    "baselineFee": {
+      "defaultValue": 50000,
+      "sourceId": "challenge-handbook",
+      "evidenceClass": "official comparability assumption; not observed local fee",
+      "plausibleRange": [0, 100000],
+      "rationale": "The Handbook fee benchmark specifies $50,000 per unit across major fee categories. Scenario accounting treats that fee as already included in the editable total development-cost denominator.",
+      "transferLimit": "This is a prescribed comparison input, not a Minnesota or national observed fee. Editing it changes benchmark comparability. The local cost study does not establish this fee amount."
+    },
+    "feeReductionShare": {
+      "defaultValue": 0.5,
+      "sourceId": "challenge-handbook",
+      "evidenceClass": "official comparability assumption",
+      "plausibleRange": [0, 1],
+      "rationale": "The Handbook benchmark reduces total development fees by 50% across planning, environmental review, building and impact fees.",
+      "transferLimit": "Other percentages are custom scenarios. The prescribed fee cut does not establish a permit response or identify which local projects become feasible."
+    },
+    "rentHurdle": {
+      "defaultValue": 0.06,
+      "sourceId": "mn-feasibility",
+      "evidenceClass": "editable gross-rent screening assumption; not calibrated",
+      "plausibleRange": [0.02, 0.15],
+      "rationale": "Six percent is an explicit illustrative annual gross-rent-to-cost hurdle for the simplified state feasibility screen. The local consultant's 6.75% required yield is retained only as contextual evidence that developers use return thresholds.",
+      "transferLimit": "Gross ACS rent includes utilities and precedes vacancy losses, operating expenses, financing and taxes. The consultant uses net operating income, so its 6.75% cannot calibrate or validate this 6% gross-rent hurdle. Neither is a statewide causal supply coefficient."
+    },
+    "valueWeight": {
+      "defaultValue": 0.5,
+      "sourceId": "scenario-design",
+      "evidenceClass": "editable scenario assumption; not calibrated",
+      "plausibleRange": [0, 1],
+      "rationale": "An even blend lets users compare owner-value and rental feasibility signals without claiming one channel represents the statewide project mix.",
+      "transferLimit": "ACS median owner value and median gross rent describe different existing housing populations, not paired new-development cash flows. The weight is neither an observed ownership share nor an estimated forecasting coefficient."
+    },
+    "trendWeight": {
+      "defaultValue": 0,
+      "sourceId": "scenario-design",
+      "evidenceClass": "editable scenario assumption; not calibrated",
+      "plausibleRange": [0, 1],
+      "rationale": "Zero prevents trailing HPI appreciation from automatically becoming future permit growth. A positive setting explicitly weights annualized historical HPI change as a diagnostic.",
+      "transferLimit": "HPI is a repeat-sales price index, not permit supply, new-home revenue or a forecast. Annualize cumulative five-year change before weighting; no estimated HPI-to-production relationship is supplied."
+    },
+    "aduNonBpsShare": {
+      "defaultValue": 0,
+      "sourceId": "adu-measurement",
+      "evidenceClass": "optional scope diagnostic assumption; omitted share unknown",
+      "plausibleRange": [0, 0.9],
+      "rationale": "Zero makes no additional assumption about the omitted fraction. When explicitly enabled, this parameter is the fraction of an assumed all-form ADU total excluded from BPS; dividing BPS-scope units by (1 - share) illustrates the implied total.",
+      "transferLimit": "BPS excludes additions and conversions, but the excluded fraction is unmeasured. The derived all-form quantity is not an observed count, a causal effect, or part of the BPS permit baseline. Zero does not assert that omitted forms do not exist; the diagnostic upper bound avoids division by zero."
+    }
+  },
+  "sources": {
+    "scenario-design": {
+      "title": "Housing Policy Lab explicit scenario design choices",
+      "localPath": "model/engine.mjs",
+      "supportingPaths": ["../research/SCENARIO_PARAMETER_EVIDENCE.md", "docs/ASSUMPTION_DECISION_CASES.md"],
+      "evidenceClass": "modeling choices, not external empirical evidence",
+      "rights": "Project-authored assumptions and arithmetic; app license applies."
+    },
+    "challenge-handbook": {
+      "title": "Housing Data and Technology Innovation Challenge Participant Handbook",
+      "url": "https://housingchallenge.turnout.rocks/handbook.html",
+      "localPath": "../references/official/handbook_2026-11-10.txt",
+      "locator": "Benchmark Policy Scenarios, especially missing-middle and fee-reduction definitions; saved lines 65–83",
+      "reviewedDate": "2026-11-23",
+      "sourceSnapshotDate": "2026-11-10",
+      "rights": "Requirements summarized with attribution; no blanket license claim for official prose."
+    },
+    "exposure-reference": {
+      "title": "ACS stock coverage and jurisdiction-based national exposure references",
+      "url": "https://www.census.gov/programs-surveys/acs/data.html",
+      "localPath": "data/mn_place_stock.json",
+      "supportingPaths": ["docs/MINNESOTA_EVIDENCE.md", "../../housing_reform_reference/state_exposure_panel.csv", "../../housing_reform_reference/exposure_weights.csv"],
+      "locator": "Minnesota ACS B25024 one-unit stock; national fixed-2010 housing-unit/population exposure bounds",
+      "facts": {"mnStateOneUnitStock": 1900476, "mnRepresentedPlaceOneUnitStock": 398932, "mnRepresentedPlaces": 12},
+      "transferLimit": "Coverage describes represented jurisdictions, not parcel eligibility. Stock, population and permit-flow denominators are not interchangeable; unknown coverage is not zero reform.",
+      "rights": "Underlying Census statistical data are public federal data; local classifications are project-authored."
+    },
+    "mn-production": {
+      "title": "Metropolitan Council city permit observations and published-effect reference ledger",
+      "url": "https://metrocouncil.org/Data-and-Maps/Community-Development-Research/Housing/Residential-Development.aspx",
+      "localPath": "data/mn_calibration_evidence.json",
+      "supportingPaths": ["../../housing_reform_reference/published_effects.csv"],
+      "locator": "mpls-adu-annual, stpaul-adu-annual, mpls-middle-annual, stpaul-middle-annual; published effects' denominator and transfer_relevance fields",
+      "sourceSnapshotDate": "2026-11-10",
+      "rights": "Metropolitan Council metadata describes underlying permit dataset as public domain; published study findings are summarized with attribution.",
+      "transferLimit": "Permits are not completions. No matching newly eligible-site denominator or causal response estimate is present."
+    },
+    "mn-project-size": {
+      "title": "Minneapolis Fed: Unpacking supply and demand in rent trends since the Minneapolis 2040 Plan",
+      "url": "https://www.minneapolisfed.org/article/2025/unpacking-supply-and-demand-in-rent-trends-since-the-minneapolis-2040-plan",
+      "localPath": "data/mn_calibration_evidence.json",
+      "locator": "mpls-middle-project-size; original article middle-housing paragraph and endnotes 2–3",
+      "facts": {"permitUnits": 225, "permittedBuildings": 87, "meanUnitsPerBuilding": 2.586206896551724, "startYear": 2020, "endYear": 2024},
+      "sourceSnapshotDate": "2026-11-10",
+      "rights": "Public factual observations summarized with attribution; no blanket license claim for article prose."
+    },
+    "mn-feasibility": {
+      "title": "Street Level Advisors for Minneapolis CPED: Inclusionary Zoning Policy Comprehensive Review",
+      "url": "https://lims.minneapolismn.gov/download/Agenda/7152/Inclusionary%20Zoning%20Final%20Recommendations%20Report.pdf/115649/5149/Inclusionary%20Zoning%20Final%20Recommendations%20Report",
+      "localPath": "data/mn_calibration_evidence.json",
+      "locator": "Appendix C pp 22–26 inputs, pp 30–31 output tables, pp 40–42 provenance; mn-calibration observations mpls-rental-prototypes and mpls-rental-threshold-diagnostic",
+      "publishedDate": "2024-12-10",
+      "sourceSnapshotDate": "2026-11-10",
+      "facts": {"rentalParkingSpacesPerUnit": 0.6, "parkingCostPerSpace": 32000, "sixStoryCostPerUnit": 285248, "requiredNetYield": 0.0675, "rentalPrototypeCostRange": [249711, 337561]},
+      "transferLimit": "Consultant assumptions and pro formas for strong Minneapolis rental markets, not representative observations or permit-response estimates. Scenario cost reconstruction and gross-rent hurdle are distinct project assumptions.",
+      "rights": "Public factual observations summarized with attribution; no blanket license claim for report prose."
+    },
+    "mn-parking-requirements": {
+      "title": "Saint Paul parking study staff memo",
+      "url": "https://www.stpaul.gov/sites/default/files/2021-03/Final%20Parking%20Memo-corrected%20all%20sections%20combined%20PC%2003.19.21.pdf",
+      "localPath": "data/mn_calibration_evidence.json",
+      "locator": "Printed p 61; reviewed 2018–2019 site-plan bedroom mix and then-applicable requirements",
+      "sourceSnapshotDate": "2026-11-10",
+      "transferLimit": "Historical requirements varied from 1 to 2 spaces by bedroom count. Rounded mix and unknown sample denominator do not justify a precise statewide requirement; these city minimums were later removed.",
+      "rights": "Public factual observations summarized with attribution."
+    },
+    "mn-parking-flow": {
+      "title": "Census BPS matched Minnesota and two-city permit-unit flow, 2023–2025",
+      "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/",
+      "localPath": "data/mn_place_permits.json",
+      "supportingPaths": ["../research/MN_PERMIT_WEIGHTS.md", "data/mn_policy_audit.json", "../../housing_reform_reference/state_exposure_panel.csv"],
+      "links": ["https://www.census.gov/construction/bps/xls/state_history.xlsx", "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2023a.txt", "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2024a.txt", "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2025a.txt"],
+      "facts": {"statePermitUnits": 67527, "minneapolisPermitUnits": 2392, "saintPaulPermitUnits": 1965, "outsideTwoCitiesPermitUnits": 63170, "outsideTwoCitiesShare": 0.9354776607875368, "mn2025LegalCoverageFixed2010HousingUnitBounds": [0.1274207, 1.0], "mn2025LegalCoverageFixed2010PopulationBounds": [0.12587772, 1.0]},
+      "sourceSnapshotDate": "2026-11-10",
+      "transferLimit": "Saint Paul's 2025 estimate includes 133 imputed units from eight reported months. Historical post-reform flow is not a future binding-mandate share or pre-treatment causal exposure weight.",
+      "rights": "Public federal statistical data; parser provenance and raw hashes retained in local files."
+    },
+    "parking-research": {
+      "title": "Published parking provision studies in the reproducible reference package",
+      "localPath": "../../housing_reform_reference/published_effects.csv",
+      "supportingPaths": ["../../housing_reform_reference/sources.csv"],
+      "links": ["https://www.sciencedirect.com/science/article/pii/S0264837718312870", "https://researchconnect.buffalo.edu/en/publications/minus-minimums-development-response-to-the-removal-of-minimum-par/", "https://efiles.portlandoregon.gov/record/17159748/file/document"],
+      "locator": "gabbe-seattle-2012-spaces, gabbe-seattle-2012-voluntary, hess-buffalo-below-old-min, hess-buffalo-mixed-use, portland-rip2-zero-parking",
+      "transferLimit": "Seattle reports 40% fewer spaces relative to old rules across 868 approvals/60,361 units; Buffalo reports heterogeneous outcomes across 36 major developments. These are provision comparisons, not causal additional permits. Portland's 74% zero-parking share is project-weighted; 514 housing units are not its project denominator.",
+      "rights": "Factual summaries and source links; no study full text redistributed."
+    },
+    "prn-map-check": {
+      "title": "Parking Reform Network map: bounded format, license and denominator check",
+      "url": "https://parkingreform.org/mandates-map/",
+      "links": ["https://parkingreform.org/resources/mandates-map/", "https://github.com/ParkingReformNetwork/reform-map", "https://github.com/ParkingReformNetwork/reform-map/blob/main/LICENSE", "https://raw.githubusercontent.com/ParkingReformNetwork/reform-map/main/data/core.json"],
+      "reviewedDate": "2026-11-23",
+      "status": "Inspected within bounded check; not used to calculate state exposure and no map dataset redistributed.",
+      "format": "Map advertises CSV download. Repository README describes nightly Directus-to-JSON sync. Inspected core.json is keyed by place/state/country; place objects contain name, state, country, type, population and coordinates, with reform arrays including status, scope, land use and date.",
+      "rights": "Repository LICENSE is MIT, copyright 2021 Parking Reform Network, phrased for software and associated documentation. No separate explicit dataset-wide rights statement was established in this check; do not infer a blanket license for linked source attachments.",
+      "notUsedReason": "Reform entries include partial geographies and nonresidential uses. The inspected structure provides no matched housing-permit flow denominator or proof that absent entries retain binding mandates. Counting cities or weighting population would estimate a different quantity from affected baseline production.",
+      "fallback": "Use the already verified Minnesota two-city historical permit-flow reference and full diagnostic share bounds [0,1]; retain 0.5 as an assumption, never recode the 93.548% historical remainder as binding exposure."
+    },
+    "adu-measurement": {
+      "title": "Census C-404 classification and ADU measurement-scope audit",
+      "url": "https://www.census.gov/construction/bps/pdf/c404_06142024_sample_final.pdf",
+      "localPath": "data/adu_measurement_scope.json",
+      "supportingPaths": ["../../housing_reform_reference/published_effects.csv"],
+      "links": ["https://www.census.gov/construction/bps/methodology.html", "https://www.huduser.gov/portal/periodicals/cityscape/vol25num2/ch5.pdf"],
+      "locator": "C-404 p 2 inclusion/exclusion columns; Marantz et al. Exhibit 1 pp 110–111 for denominator mismatch context",
+      "sourceSnapshotDate": "2026-11-10",
+      "transferLimit": "New structures can enter BPS, while alterations and conversions are excluded. California parcel-based ADU counts divided by BPS units do not identify a national or state omitted fraction.",
+      "rights": "Federal statistical definitions and factual study summaries attributed to original sources."
+    }
+  }
+}

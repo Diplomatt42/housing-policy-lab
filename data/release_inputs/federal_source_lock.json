@@ -1,0 +1,70 @@
+{
+  "dataVersion": "federal-2025-v3",
+  "sources": {
+    "bps2025": {
+      "url": "https://www.census.gov/construction/bps/xls/state_history.xlsx",
+      "sha256": "726be6cb35bea348c36cc99097216c6a8dfa228b6cfd769ee55da02ed97bacdc",
+      "retrieved_at": "2026-11-10T16:54:28.137478+00:00"
+    },
+    "bps2025-state-check": {
+      "url": "https://www2.census.gov/econ/bps/State/st2025a.txt",
+      "sha256": "eab29258ada8389b9f469c566eb6eb074cf128aa94c471e89f818a20a4d83afb",
+      "retrieved_at": "2026-11-10T19:27:31.077465+00:00"
+    },
+    "acs2025-b25024": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25024.dat",
+      "sha256": "37dc3d81e06d9e01137f310456b33785991900e0b5e2f16ad10f6e187845f989",
+      "retrieved_at": "2026-11-10T16:54:28.409001+00:00"
+    },
+    "acs2025-b25077": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25077.dat",
+      "sha256": "7ab895b182348af2e79cb31e45717be5fdcc38ab1e1ad959cb4e0e7e9393b772",
+      "retrieved_at": "2026-11-23T13:53:25.393604+00:00"
+    },
+    "acs2025-b25064": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25064.dat",
+      "sha256": "64d6cb88fb9760c558f4255e27e722cf2fccd3b901a062a7155849f460627886",
+      "retrieved_at": "2026-11-10T19:33:02.807926+00:00"
+    },
+    "acs2025-b25002": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25002.dat",
+      "sha256": "5242151a95b1b6a7923cdfd82aadc5bea83a905cdf09648afa96967a73a5c1ca",
+      "retrieved_at": "2026-11-10T19:33:02.830927+00:00"
+    },
+    "fhfa-state-hpi": {
+      "url": "https://www.fhfa.gov/hpi/download/monthly/hpi_master.csv",
+      "sha256": "5b60e562c74211475d6bad8f59d24c74316f31f956d922f6e9d97065393b0feb",
+      "retrieved_at": "2026-11-23T13:58:10.680285+00:00"
+    },
+    "bls-oews-2025-state": {
+      "url": "https://www.bls.gov/oes/special-requests/oesm25st.zip",
+      "sha256": "74d5be0e1df865517d22dc3bd1fc3a8af5f6f9e3052a2163143021505d8e04c6",
+      "retrieved_at": "2026-11-23T19:11:26.632539+00:00"
+    },
+    "fta-ntd-2025-facilities": {
+      "url": "https://data.transportation.gov/api/views/mbm2-ck6q/rows.csv?accessType=DOWNLOAD",
+      "sha256": "f3773b771a8fb5cfcd60f282e7663def650c47da70556d05b7358370afdfd2ad",
+      "retrieved_at": "2026-11-23T19:12:06.281940+00:00"
+    },
+    "census-2025-state-boundaries": {
+      "url": "https://www2.census.gov/geo/tiger/GENZ2025/kml/cb_2025_us_state_500k.zip",
+      "sha256": "4295a503ff47e6787adfb520ad6706557e41c2ce57ced5a134087f8e35143a02",
+      "retrieved_at": "2026-11-23T19:12:54.877464+00:00"
+    }
+  },
+  "fhfaRelease": {
+    "vintage": "State purchase-only series through 2026 Q2; complete 2020 and 2025 endpoint years",
+    "extractFile": "fhfa_2026q2_endpoints.tsv",
+    "extractSha256": "9c2c10f239a633d8ae9f62725a864e01429ad02b69f9a7fd5dc3b79837b59bb4",
+    "extractRows": 408,
+    "sourceStateFileCrossCheck": {
+      "status": "matched",
+      "matchedStates": 51,
+      "states": 51,
+      "url": "https://www.fhfa.gov/hpi/download/quarterly_datasets/hpi_po_state.txt",
+      "vintage": "State purchase-only series through 2026 Q2; complete 2020 and 2025 endpoint years",
+      "retrieved_at": "2026-11-10T19:33:03.226253+00:00",
+      "sha256": "3cb3d4ba680c8b6bba0c5117e9742c07eb3f0f79894b99a4772d815ebfa49372"
+    }
+  }
+}

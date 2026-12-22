@@ -1,0 +1,14 @@
+{
+  "name": "housing-policy-lab",
+  "version": "1.3.0",
+  "private": true,
+  "description": "State-level housing permit scenarios, 2027–2031",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node verify.mjs",
+    "build": "node dinner-ui/build.mjs && node dinner-ui/build.mjs --fork-b"
+  }
+}

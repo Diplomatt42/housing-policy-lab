@@ -1,0 +1,82 @@
+{
+  "scope": "Branch-local correction of the source event for the Tier 2 policy screen. Only the citation changes.",
+  "parent": {
+    "source": "housing_reform_reference/inputs/deep_policies.json",
+    "sha256": "212451ed86fa8cb5a0d84ae9383b2340ab5ea0d4b586dc630561ed090a5dc983"
+  },
+  "verifiedOn": "2026-12-20",
+  "codification": [
+    {
+      "section": 2,
+      "rcw": "35.21.994",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=35.21.994"
+    },
+    {
+      "section": 3,
+      "rcw": "35A.21.445",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=35A.21.445"
+    },
+    {
+      "section": 4,
+      "rcw": "36.01.397",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=36.01.397"
+    }
+  ],
+  "event": {
+    "policy_id": "wa-parking-sb5184-2025",
+    "reform_family": "parking",
+    "state": "WA",
+    "jurisdiction_id": "state:53",
+    "jurisdiction_name": "Washington",
+    "authority_level": "state",
+    "status": "effective",
+    "passage_date": "2025-04-17",
+    "effective_date": "2025-07-27",
+    "operational_date": "",
+    "compliance_deadline": "",
+    "date_notes": "18 months for ≥50,000 (January 27, 2027); three years for intermediate size (July 27, 2028). State effective date does not establish compliance before those dates.",
+    "previous_rules": "2019–2020 RCW 36.70A.620 capped residential parking in specified circumstances; local requirements varied.",
+    "incremental_change": "Caps required off-street parking for covered single-family and multifamily projects; prohibits minimums for specified uses including homes below 1,200 square feet.",
+    "conditions_exclusions": "Generally excludes cities/counties with population ≤30,000, nearby major airport areas, accessible parking, and approved safety or substantially similar rules. County standards govern relevant unincorporated areas.",
+    "source_url": "https://lawfilesext.leg.wa.gov/Biennium/2025-26/Htm/Bills/Senate%20Passed%20Legislature/5184-S.PL.htm",
+    "source_title": "Engrossed Substitute SB 5184",
+    "source_publisher": "Washington State Legislature",
+    "source_locator": "ESSB 5184 (2025 c 204) §§ 2–4: RCW 35.21.994, 35A.21.445, 36.01.397. § 6 repeals RCW 36.70A.620.",
+    "secondary_primary_urls": [
+      "https://app.leg.wa.gov/billsummary/?billNumber=5184&initiative=False&year=2025"
+    ],
+    "verification_status": "primary_source_reviewed",
+    "ambiguity": "",
+    "related_policy_id": "",
+    "end_date": "",
+    "benchmark_equivalence": "partial",
+    "benchmark_rationale": "Broad reduction and categorical eliminations with jurisdiction thresholds, phase-ins and exceptions.",
+    "dimensions": {
+      "reform_type": "caps and categorical elimination",
+      "multifamily_max_spaces_per_unit": 0.5,
+      "single_family_max_spaces_per_home": 1,
+      "small_home_exemption_sqft_strictly_below": 1200,
+      "voluntary_supply_allowed": true
+    },
+    "applicability": [
+      {
+        "target_jurisdiction_id": "state:53",
+        "scope": "WA municipalities and counties of at least 50,000",
+        "rule": "Generally excludes cities/counties with population ≤30,000, nearby major airport areas, accessible parking, and approved safety or substantially similar rules. County standards govern relevant unincorporated areas.",
+        "precedence": "state floor or cap governs where applicable; preserve broader local rules and verify implementation",
+        "coverage_class": "conditional",
+        "operational_confirmed": false,
+        "legal_start": "2027-01-27"
+      },
+      {
+        "target_jurisdiction_id": "state:53",
+        "scope": "WA municipalities and counties above 30,000 and below 50,000",
+        "rule": "Generally excludes cities/counties with population ≤30,000, nearby major airport areas, accessible parking, and approved safety or substantially similar rules. County standards govern relevant unincorporated areas.",
+        "precedence": "state floor or cap governs where applicable; preserve broader local rules and verify implementation",
+        "coverage_class": "conditional",
+        "operational_confirmed": false,
+        "legal_start": "2028-07-27"
+      }
+    ]
+  }
+}

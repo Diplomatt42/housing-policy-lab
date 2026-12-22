@@ -1,0 +1,20 @@
+Housing Policy Lab
+Copyright 2026 Not In My Backlog contributors
+
+This product includes documentation structure adapted from the Housing Data and
+Technology Innovation Challenge starter, pinned at
+8ba8492f16db01ee68a3f7652a9fd8f89e62754b, under Apache License 2.0.
+The original supplied notice is retained as STARTER_NOTICE.txt.
+The release includes aggregate observations from the U.S. Census Bureau,
+Federal Housing Finance Agency, Bureau of Labor Statistics, Federal Transit
+Administration and attributed local sources. Data and source-specific terms
+appear in docs/DATA_PROVENANCE.md. Linked research and reference texts retain
+their own rights. The Apache-2.0 code license applies to first-party software.
+No organizer endorsement is implied.
+
+The desktop maps include U.S. Census state boundaries distributed by US Atlas
+3.0.1, copyright 2013-2019 Michael Bostock. See maps/assets/us-atlas-LICENSE.txt.
+The local variable fonts DM Sans and Source Serif 4 are
+distributed through Fontsource under the SIL Open Font License 1.1. See
+maps/assets/dm-sans-OFL.txt and maps/assets/source-serif-4-OFL.txt for the accompanying notices and terms.
+Copyright 2014 The Source Serif 4 Project Authors (https://github.com/adobe-fonts/source-serif)

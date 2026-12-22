@@ -1,0 +1,24 @@
+# Disclosures and reuse
+
+## Authorship and AI
+
+Not In My Backlog developed Housing Policy Lab for the Housing Data and Technology Innovation Challenge. OpenAI Codex, including native subagents, assisted with engineering, extraction, scenario logic, analysis, interface design, evidence review, verification, documentation and presentation materials. Earlier prototype work and parameter reviews also involved Google Gemini and Anthropic Claude. The release preparation and checks used Codex. The team is responsible for the work. Automated review cannot establish a particular legal interpretation or a causal housing response.
+
+No pretrained model, weights, embeddings, remote inference, access key, paid data feed, ad network or analytics service is part of the running tool. The input files, deterministic equations, display and fonts travel together in each standalone page. The state-detail interface accepts local values from the user. Use aggregate, nonconfidential values. User-provided evidence requires its own provenance check.
+
+## Code and development services
+
+* Original code is available under [Apache-2.0](../LICENSE). The [notice](../NOTICE) credits the official starter's organization and retains the [starter notice](../STARTER_NOTICE.txt), pinned at 8ba8492f16db01ee68a3f7652a9fd8f89e62754b. No proprietary housing simulator or fitted model is embedded.
+* There are zero third-party runtime npm packages. Node.js (MIT, separately installed) builds and tests the release. CPython (PSF License, separately installed) uses only its standard library for optional acquisition and parser checks. [Component inventory](../sbom.cdx.json) lists bundled components. The package manifest supports GitHub's dependency graph.
+* Development used public web research, Git and GitHub repository infrastructure. GitHub provides source hosting, dependency analysis, secret protection and code scanning. Those services run outside the calculator. Public federal file endpoints, including DOT's data service, are used only by the optional data refresh. Their URLs and source terms appear in [the release](../data/states.json). No data service is necessary to reproduce the offline results.
+* Separate authoring and checking tools include Microsoft Edge, Playwright (Apache-2.0), ReportLab (BSD), pypdf (BSD), Poppler and other PDF viewers. Authoring programs, system browsers and media encoders are not packaged as application code or required by the analytical tests. PDF text, figures and demonstrations describe this team's own tool.
+
+## Data, font and map rights
+
+The software license does not relicense third-party data. [Data In / Data Out Ledger](DATA_PROVENANCE.md) maps use to inputs.
+
+* Census BPS, ACS and cartographic boundaries, BLS OEWS, FHFA HPI and FTA NTD federal observations are public U.S. government data. Original government publications and source-specific qualifications govern their use. Small historical extracts preserve reproducibility when agencies revise files. The large raw datasets are excluded.
+* [Evidence anchors](../data/empirical_anchors.json) record original citations, source classes, scope and rights. Selected Minneapolis and Saint Paul reports, Metropolitan Council observations, Federal Reserve and academic research, parking reform material, local legislation and the [Challenge Handbook](https://housingchallenge.turnout.rocks/handbook.html) informed factual summaries and choices. The cited works retain their respective rights. No underlying study, proprietary project database or full parking map is redistributed.
+* [Policy evidence](../data/state_tier_evidence.json) summarizes a research screen of selected policies and public permit series in CA, CO, OR, TX and WA. Event records include source links and status. The input-file hashes preserve the provenance of that screen. Laws change, legal coverage can be partial, and the screen cannot establish current statewide rights. The Washington evidence has a [versioned reference](../data/release_inputs/wa_parking.json).
+* The Census-boundary display file from [US Atlas 3.0.1](https://github.com/topojson/us-atlas) carries its [ISC notice](../maps/assets/us-atlas-LICENSE.txt). No third-party mapping engine or hosted tiles run in the page.
+* **Font asset exception.** [DM Sans](../maps/assets/dm-sans-OFL.txt) and [Source Serif 4](../maps/assets/source-serif-4-OFL.txt) are embedded unmodified as Fontsource Latin variable WOFF2 files under SIL OFL 1.1. That separate license permits commercial bundling and embedding. Retain the notices, observe reserved names for derivatives and do not sell the fonts alone. These font terms govern the font files and do not impose a license on application code. Both HTML files embed the notices. A downstream user may substitute system fonts and rebuild if desired.

@@ -1,0 +1,117 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "bom-ref": "housing-policy-lab",
+      "name": "Housing Policy Lab",
+      "version": "1.3.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "data",
+      "name": "US Atlas",
+      "bom-ref": "maps/assets/states-albers-10m.json",
+      "version": "3.0.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6e7bb086a3c791490361968a3094f377f7726c5d0c4900fec03cc42db2305a3d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "asset-path",
+          "value": "maps/assets/states-albers-10m.json"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "DM Sans",
+      "bom-ref": "maps/assets/dm-sans-latin-wght-normal.woff2",
+      "licenses": [
+        {
+          "license": {
+            "id": "OFL-1.1"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543"
+        }
+      ],
+      "properties": [
+        {
+          "name": "asset-path",
+          "value": "maps/assets/dm-sans-latin-wght-normal.woff2"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "Source Serif 4",
+      "bom-ref": "maps/assets/source-serif-4-latin-wght-normal.woff2",
+      "licenses": [
+        {
+          "license": {
+            "id": "OFL-1.1"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "382475f38242c52d42a3e5ff8dc69b5d73f10d0d21e4550b5fe232984688779a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "asset-path",
+          "value": "maps/assets/source-serif-4-latin-wght-normal.woff2"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "housing-policy-lab",
+      "dependsOn": [
+        "maps/assets/states-albers-10m.json",
+        "maps/assets/dm-sans-latin-wght-normal.woff2",
+        "maps/assets/source-serif-4-latin-wght-normal.woff2"
+      ]
+    },
+    {
+      "ref": "maps/assets/states-albers-10m.json",
+      "dependsOn": []
+    },
+    {
+      "ref": "maps/assets/dm-sans-latin-wght-normal.woff2",
+      "dependsOn": []
+    },
+    {
+      "ref": "maps/assets/source-serif-4-latin-wght-normal.woff2",
+      "dependsOn": []
+    }
+  ]
+}
